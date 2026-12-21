@@ -1,15 +1,9 @@
 # Six-day plan
 
-Assumption: the six build days are December 21–26, 2026 in IST. Submission is December 27, before 11:59 PM IST if the brief's release-plus-six-days rule applies. Verify the form's actual deadline. Log work and commit on the actual day it happens.
+The detailed checklist is in `DAY_BY_DAY.md`. It assigns every product, engineering, research, business, documentation, and submission requirement from the assignment brief to a day.
 
-| Day | Date | Deliverables |
-| --- | --- | --- |
-| 1 | Dec 21 | Review brief, checklist, repository and app foundation, architecture decisions, start research and interview outreach. |
-| 2 | Dec 22 | Verify official model prices and tiers, implement deterministic cost engine, add engine tests including no double counting. Conduct interviews as available. |
-| 3 | Dec 23 | Build manual workload editor and persistence, schema-validated AI intake, review flow, fallback and limits. Test validation. Continue real interviews. |
-| 4 | Dec 24 | Build polished results, charts, conditional CTAs, durable storage, public reports and dynamic social previews. Finish interviews. |
-| 5 | Dec 25 | Add email delivery, abuse and budget protections, deploy and verify. Complete GTM, unit economics, landing copy and metrics. |
-| 6 | Dec 26 | Test deployed flows and Lighthouse, fix issues, finish docs, screenshots, demo, retrospective and CI verification. Audit checklist and prepare submission. |
-| Submission | Dec 27 | Recheck live links, CI and form, submit before deadline. |
+The current working schedule is December 21–26, 2026 for the six build days, with submission planned for December 27. The brief says the deadline is release date plus six days at 11:59 PM IST. Confirm the exact deadline shown in the Google Form and finish before it. Keep a dated build-log entry and a meaningful conventional commit on each build day, and never record work or interviews that did not happen.
 
-Interview scheduling and access to hosting, database, email and LLM credentials may need candidate action. Keep progress honest and record blockers as they occur. Bonus features wait until the complete MVP passes.
+## Today: Day 1
+
+The assignment review, requirement checklist, repository initialization, first app scaffold, initial architecture notes, and deliverable drafts are complete. Remaining Day 1 setup includes verifying the deadline, installing and locking dependencies, running the starter app and checks, arranging real customer conversations, recording actual hours, and committing the final Day 1 update. Dependency installation is currently blocked by the environment's approval usage limit, so carry it into the first available session on Day 2.
