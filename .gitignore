@@ -3,8 +3,16 @@ node_modules/
 out/
 coverage/
 tmp/
+.vercel/
+.turbo/
+playwright-report/
+test-results/
 .env*
 !.env.example
 *.tsbuildinfo
+*.pem
+*.key
 .DS_Store
+Thumbs.db
+Desktop.ini
 *.log

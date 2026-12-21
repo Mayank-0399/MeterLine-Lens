@@ -1,8 +1,14 @@
-# Test plan
+# Automated tests
 
-The assignment requires at least eight automated tests. At least five must cover cost calculations, including a check that savings levers are not counted twice. At least two must cover validation of AI intake output. Add each test below when it exists, with its file, purpose, and command.
+The assignment requires at least eight automated tests, including five or more cost-engine cases and at least two cases for validating LLM intake output. Four initial unit tests are in place. Cost-engine and intake tests will be added with those features.
 
-## Planned coverage
+## `tests/format-currency.test.ts`
+
+Tests `formatUsd` from `src/lib/format-currency.ts` for whole-dollar formatting, cents, zero, and rejection of non-finite values.
+
+Run this file with `npm test`. The test command has not yet been executed because project dependencies could not be installed in the current environment.
+
+## Planned tests
 
 | Test area | Cases to cover | Status |
 | --- | --- | --- |
@@ -14,7 +20,3 @@ The assignment requires at least eight automated tests. At least five must cover
 | Intake validation | Accept a valid structured draft | Planned |
 | Intake validation | Reject malformed or out-of-range model output | Planned |
 | Workload validation | Reject missing fields and invalid percentages | Planned |
-
-## Run command
-
-The package script is intended to run tests with `npm test`. Dependencies could not be installed in the current environment, so this command and the planned cases have not been verified. Update this document with the actual test filenames and results after implementation.
