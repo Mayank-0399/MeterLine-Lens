@@ -23,7 +23,7 @@ flowchart TD
 
 ## Proposed stack
 
-The initial scaffold uses Next.js App Router and TypeScript. This supports a custom browser interface alongside server route handlers for intake, report saving, and lead capture. Postgres is proposed for reports and lead records. A managed transactional email service is proposed for sending saved report links.
+The initial scaffold uses Next.js App Router, React, and TypeScript. The interface will use Tailwind CSS for consistent responsive styling, with custom components rather than a prebuilt dashboard template. The visual direction is a polished, editorial analytics product with purposeful motion and clear data graphics. Animation should guide attention and explain savings, while respecting reduced-motion preferences and keeping the page fast and accessible. This supports a custom browser interface alongside server route handlers for intake, report saving, and lead capture. Postgres is proposed for reports and lead records. A managed transactional email service is proposed for sending saved report links.
 
 The deployment provider and service accounts have not been configured. The implementation should record the final choices and their rationale here once they are confirmed.
 

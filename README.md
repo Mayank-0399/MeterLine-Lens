@@ -21,7 +21,7 @@ The current scaffold may not start until dependencies are installed and the scri
 - **Postgres** is proposed for saved reports and leads so report links can work across devices.
 - **A server-side LLM call** is reserved for turning a plain-English description into draft workload fields. The user reviews those fields before calculation.
 - **Deterministic application code** will calculate costs and savings. The language model will not choose prices or do the arithmetic.
-- **A custom interface** will make the workload assumptions and savings breakdown easy to understand.
+- **Tailwind CSS with custom React components** will keep the responsive interface consistent without relying on a prebuilt dashboard template. The visual direction is polished, with purposeful motion and clear graphics that make the savings breakdown easy to understand.
 
 These are initial design choices. Provider setup and deployment still need to be completed and tested.
 
