@@ -1,26 +1,39 @@
-# Landing copy
+# Landing page copy
 
-**Headline:** See where your LLM budget can go further.
+**Headline**
 
-**Subheadline:** Compare your workload with lower-cost models and pricing options, with every estimate explained.
+See where your LLM budget can go further.
 
-**Primary CTA:** Analyze my workload
+**Subheadline**
 
-**Social proof:** No social proof claimed while the product is new.
+Describe your workload, compare model and pricing options, and review the assumptions behind every estimate.
 
-## FAQ
+**Primary call to action**
+
+Analyze my workload
+
+**Social proof**
+
+No customer quotes or logos are shown until real users have agreed to be featured.
+
+## Frequently asked questions
 
 ### Is my data stored?
-Workload inputs can be analyzed without an account. If you choose to save or email a report, the email and optional company details are stored to deliver it. Public reports must omit personal details. Final retention settings will be described before launch.
 
-### How accurate is this?
-The estimate uses the prices and workload volumes shown in the report. Provider prices, model quality and actual token use can change, so treat the result as an estimate and verify assumptions for production workloads.
+You should be able to estimate a workload without entering an email. If you choose to save a report or request an email link, the details required to deliver it may be stored. Public report pages should leave out your email and company name. The final product must explain its retention policy before launch.
 
-### Do I need to know token counts?
-No. Describe the workload in plain English and review the extracted estimates before calculation, or enter values manually.
+### How accurate is the estimate?
 
-### Does this guarantee the same answer quality?
-No. Model tiers are evidence-based guidance. Test recommended models on your own evaluation set before switching production traffic.
+It is an estimate based on the token counts, request volume, model prices, and savings assumptions shown in the report. Prices and model behavior can change, and your real token use may differ. Check the cited price sources and test a recommended model against your own evaluation set before changing production traffic.
 
-### Is the analysis free?
-The assignment product is designed as a free tool. No login is needed to view a result.
+### Do I need to know my token counts?
+
+No. You can describe the workload in everyday language and review the suggested fields before calculating. You can also edit them or use the manual form.
+
+### Will a cheaper model give the same answers?
+
+There is no guarantee. Model tiers are a starting point based on public information and task type. Your own prompts and quality requirements determine whether a switch is safe.
+
+### Does the tool cost anything?
+
+The assignment calls for a free calculator with no account required to see results. Any later paid service or Meterline sales conversation should be optional and clearly identified.

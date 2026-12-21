@@ -1,31 +1,46 @@
 # Architecture
 
-## Stack decision
-Next.js App Router with TypeScript gives one deployable application for the public report, server-side model intake, lead capture, and Open Graph image route. Postgres is the intended durable store. The first deployment target is Vercel, with Neon Postgres and Resend for transactional report links. These are setup choices and still need a live configuration and deployment.
+## Product flow
 
-## Data flow
+Meterline Lens is planned as a small web application with a clear boundary between AI-assisted input and the calculator. The LLM helps users describe their workload. Once the user confirms the extracted fields, ordinary application code performs every price lookup and cost calculation.
+
 ```mermaid
 flowchart TD
-  A[Plain-English description] --> B[Rate-limited server intake]
-  B --> C[LLM structured extraction]
-  C --> D[Schema validation]
-  D -->|valid| E[User reviews inferred workload]
-  D -->|failed or invalid| F[Manual workload editor]
+  A[Describe workload in plain English] --> B[Server intake endpoint]
+  B --> C[LLM returns structured draft]
+  C --> D[Validate draft against schema]
+  D -->|Valid| E[User reviews and edits fields]
+  D -->|Unavailable or invalid| F[Manual workload form]
   E --> G[Deterministic cost engine]
   F --> G
-  G --> H[Results and lever breakdown]
-  H --> I[Public report ID]
-  H --> J[Email and optional company details]
-  J --> K[Postgres lead storage]
-  J --> L[Transactional report email]
-  I --> M[Public report and OG image]
+  G --> H[Results, assumptions and savings chart]
+  H --> I[Optional report save]
+  I --> J[Database stores report and private lead details]
+  I --> K[Email report link]
+  J --> L[Public report URL]
+  L --> M[Social preview image]
 ```
 
-## Boundaries
-Only intake calls an LLM. The server validates structured output, applies input length and per-IP limits, and enforces a shared daily provider-spend budget no higher than $5. Client input is untrusted. Pricing and recommendation code remains deterministic. Public reports exclude email and company fields.
+## Proposed stack
 
-## Cost and latency
-Extraction is limited to short descriptions, strict token budgets and request timeouts. Cache validated price data in the deployed app and show its check date. The public report path makes no LLM call. The $5 daily cap uses durable atomic accounting to avoid concurrent overspend.
+The initial scaffold uses Next.js App Router and TypeScript. This supports a custom browser interface alongside server route handlers for intake, report saving, and lead capture. Postgres is proposed for reports and lead records. A managed transactional email service is proposed for sending saved report links.
 
-## Scaling to 10,000 reports per day
-Keep route handlers stateless, use pooled/serverless Postgres connections, and index report IDs and creation times. Add a queue for email delivery, cache provider price data, and monitor database, email and model quotas. Benchmark before selecting database sizing or connection-pool limits.
+The deployment provider and service accounts have not been configured. The implementation should record the final choices and their rationale here once they are confirmed.
+
+## Data and privacy
+
+Workload details are needed to calculate a report. Email and company information are optional and should only be requested after a user has seen the result. Public report responses must omit email and company fields. Public IDs should be unguessable, and private lead data should not appear in URLs, social cards, logs, or analytics.
+
+## AI and cost controls
+
+The intake endpoint is the only planned LLM feature. It should enforce a maximum input length, per-IP rate limits, a timeout, bounded output tokens, and a shared daily spend limit of no more than $5 per provider key. The endpoint should validate all returned fields and fall back to the manual form when the provider is unavailable or output is invalid. The spend limit needs durable, atomic accounting so simultaneous requests cannot exceed the cap.
+
+The cost engine should read a versioned pricing catalogue with official source links and check dates. It should calculate each pricing lever in a documented order and avoid applying a saving twice. Reports should show relevant assumptions and the price data date.
+
+## Latency and scaling
+
+Manual calculations and public report views should not call an LLM. This keeps those paths predictable and inexpensive. For 10,000 saved reports per day, keep application instances stateless, index report IDs and creation dates, use a suitable pooled Postgres connection strategy, and move email sending to a queue if synchronous delivery becomes a bottleneck. Measure real traffic before choosing database size or connection limits.
+
+## Current status
+
+This is the intended design, not a description of a finished backend. Database persistence, rate limits, AI intake, email, public reports, and deployment remain to be implemented and verified.
