@@ -21,8 +21,8 @@ Deadline supplied by candidate is 27 December 2026. Brief says release + 6 days 
 ## Engineering and delivery
 - [ ] Use TypeScript and a custom UI, no website builders or prebuilt dashboard templates. Keep secrets server-side, outside git and client bundles.
 - [ ] Deploy working public URL, verify mobile Lighthouse performance >=85, accessibility >=90 and best practices >=90.
-- [ ] Add at least 8 automated tests, at least 5 for engine including no double counting and at least 2 for LLM validation. Document every test and run commands.
-- [ ] Configure .github/workflows/ci.yml for lint, type-check and tests on every push to main. Verify latest checks green.
+- [x] Add at least 8 automated tests, at least 5 for engine including no double counting and at least 2 for LLM validation. Document every test and run commands. (18 tests currently pass.)
+- [ ] Configure .github/workflows/ci.yml for lint, type-check and tests on every push to main. Local lint, type-check, tests, and production build pass; remote GitHub Actions still needs verification.
 - [ ] Public GitHub repository with all required files and meaningful conventional commits on >=5 distinct calendar days within the six-day window.
 - [ ] README.md with 2–3 sentence overview, 3+ screenshots, demo video link, install/run/deploy/env instructions, five decisions with rationale and deployed URL.
 - [ ] ARCHITECTURE.md with diagram, intake-to-report flow, stack rationale, cost/latency bounds and scaling to 10,000 reports/day.

@@ -2,18 +2,18 @@
 
 Meterline Lens helps engineering teams see where their language-model API spend comes from and whether a different model or pricing option could lower it. A user describes one or more workloads, reviews the assumptions, and gets a cost comparison they can inspect and share.
 
-The repository currently contains the project plan, requirements checklist, architecture proposal, documentation drafts, and an initial Next.js page. The calculator and its backend flows are still to be implemented. This README will be updated with real screenshots, a demo, and the deployed URL after those are available.
+The repository contains the project plan and a working Next.js prototype. The current screen has an editable workload form, live cost comparison, a recommendation, and responsive custom styling. It uses an illustrative three-model catalogue for interface development; provider pricing and full catalog coverage still need verification before estimates can be treated as production data.
 
 ## Run locally
 
-The project targets Node.js 22 and npm. Dependency installation has not yet completed in this environment.
+The project targets Node.js 22 and npm.
 
 1. Install the dependencies with `npm install`.
-2. Copy `.env.example` to `.env.local` and add service credentials when the backend integrations are ready.
+2. No environment variables are needed for the current local prototype. Copy `.env.example` only when configuring later integrations.
 3. Start the development server with `npm run dev`.
 4. Open `http://localhost:3000`.
 
-The current scaffold may not start until dependencies are installed and the scripts are verified.
+The local development server is currently available at `http://localhost:3000` while this session remains active. Stop it with Ctrl+C in its terminal.
 
 ## Stack and decisions
 
@@ -36,7 +36,7 @@ These are initial design choices. Provider setup and deployment still need to be
 
 ## Demo and screenshots
 
-Not available yet. Add at least three screenshots and a demo video link after the main flow is working.
+The prototype is running locally. Add at least three screenshots and a demo video link after the complete product flow and deployed environment are ready.
 
 ## Deployment
 

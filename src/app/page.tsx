@@ -1,22 +1,42 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { estimateAllWorkloads, type ModelPrice, type WorkloadLine } from "@/lib/cost-engine";
+
+const models: ModelPrice[] = [
+  { id: "frontier", name: "Frontier XL", provider: "OpenAI", qualityTier: "frontier", taskTypes: ["chat", "classification-extraction", "summarization", "code-generation", "rag-qa", "agentic-multistep"], inputPerMillion: 5, outputPerMillion: 20, cacheReadPerMillion: 0.5, cacheWritePerMillion: 6, batchDiscount: 0.5 },
+  { id: "balanced", name: "Balanced Pro", provider: "Anthropic", qualityTier: "mid", taskTypes: ["chat", "classification-extraction", "summarization", "code-generation", "rag-qa"], inputPerMillion: 2, outputPerMillion: 10, cacheReadPerMillion: 0.2, cacheWritePerMillion: 2.5, batchDiscount: 0.5, batchStacksWithCache: true },
+  { id: "swift", name: "Swift Mini", provider: "Google", qualityTier: "smallest", taskTypes: ["chat", "classification-extraction", "summarization", "rag-qa"], inputPerMillion: 0.3, outputPerMillion: 1.2, cacheReadPerMillion: 0.08, batchDiscount: 0.5 },
+];
+
+const initial: WorkloadLine = { id: "primary", name: "Customer support assistant", taskType: "chat", currentModelId: "frontier", requestsPerMonth: 120000, inputTokensPerRequest: 1800, outputTokensPerRequest: 450, qualityRequirement: "good-enough", repeatedPrefixPercent: 35, batchEligiblePercent: 20, easyRequestPercent: 30 };
+const money = (value: number) => new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
+
 export default function Home() {
-  return (
-    <main className="shell">
-      <header className="masthead">
-        <a className="brand" href="/" aria-label="Meterline Lens home">
-          <span className="mark" aria-hidden="true">M</span>
-          <span>Meterline <strong>Lens</strong></span>
-        </a>
-        <span className="tag">LLM cost optimizer</span>
-      </header>
-      <section className="hero">
-        <p className="eyebrow">WORKLOAD ANALYSIS</p>
-        <h1>Find the savings in your LLM stack.</h1>
-        <p className="intro">Compare model choices and pricing options for your workload, with clear assumptions behind every estimate.</p>
-        <div className="panel">
-          <h2>Workload workspace</h2>
-          <p>The workload editor and cost analysis are being prepared.</p>
-        </div>
-      </section>
-    </main>
-  );
+  const [line, setLine] = useState(initial);
+  const [notice, setNotice] = useState("");
+  const result = useMemo(() => estimateAllWorkloads([line], models), [line]);
+  const update = <K extends keyof WorkloadLine>(key: K, value: WorkloadLine[K]) => setLine((current) => ({ ...current, [key]: value }));
+  const save = () => { localStorage.setItem("meterline-workload", JSON.stringify(line)); setNotice("Workload saved in this browser"); window.setTimeout(() => setNotice(""), 2200); };
+  const reset = () => { setLine(initial); localStorage.removeItem("meterline-workload"); setNotice("Sample workload restored"); window.setTimeout(() => setNotice(""), 2200); };
+  return <main className="app-shell">
+    <header className="topbar"><Link className="brand" href="/" aria-label="Meterline Lens home"><span className="brand-mark">M</span><span>meterline<span className="brand-light"> / lens</span></span></Link><div className="top-meta"><span className="live-dot"/> COST WORKSPACE <span className="top-divider"/> v0.1</div></header>
+    <section className="hero"><div><p className="eyebrow">MODEL SPEND, MADE VISIBLE</p><h1>Make every token<br/><em>earn its place.</em></h1><p className="hero-copy">A clear view of your AI workload, what it costs today, and where you can trim spend without compromising the job.</p></div><div className="hero-orbit" aria-hidden="true"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit-core">✳</div><span className="orbit-label label-a">INPUT</span><span className="orbit-label label-b">OUTPUT</span><span className="orbit-label label-c">ROUTE</span></div></section>
+    <div className="section-heading"><div><p className="eyebrow">01 — YOUR WORKLOAD</p><h2>Start with one use case</h2></div><span className="autosave"><i/> Editable sample</span></div>
+    <section className="workspace">
+      <div className="form-panel"><div className="panel-title"><span className="step-number">A</span><div><h3>Workload profile</h3><p>Change the sample inputs to match your traffic.</p></div></div>
+        <label className="field full">WORKLOAD NAME<input value={line.name} onChange={(e) => update("name", e.target.value)} /></label>
+        <div className="field-row"><label className="field">TASK TYPE<select value={line.taskType} onChange={(e) => update("taskType", e.target.value as WorkloadLine["taskType"])}><option value="chat">Chat / assistant</option><option value="classification-extraction">Classification & extraction</option><option value="summarization">Summarization</option><option value="code-generation">Code generation</option><option value="rag-qa">RAG question answering</option><option value="agentic-multistep">Multi-step agent</option></select></label><label className="field">CURRENT MODEL<select value={line.currentModelId} onChange={(e) => update("currentModelId", e.target.value)}>{models.map((m) => <option key={m.id} value={m.id}>{m.provider} · {m.name}</option>)}</select></label></div>
+        <div className="field-row"><label className="field">REQUESTS / MONTH<input type="number" min="0" value={line.requestsPerMonth} onChange={(e) => update("requestsPerMonth", Number(e.target.value))}/></label><label className="field">QUALITY BAR<select value={line.qualityRequirement} onChange={(e) => update("qualityRequirement", e.target.value as WorkloadLine["qualityRequirement"])}><option value="cheapest-that-works">Cheapest that works</option><option value="good-enough">Good enough</option><option value="frontier">Frontier quality</option></select></label></div>
+        <div className="field-row"><label className="field">INPUT TOKENS / REQUEST<input type="number" min="0" value={line.inputTokensPerRequest} onChange={(e) => update("inputTokensPerRequest", Number(e.target.value))}/></label><label className="field">OUTPUT TOKENS / REQUEST<input type="number" min="0" value={line.outputTokensPerRequest} onChange={(e) => update("outputTokensPerRequest", Number(e.target.value))}/></label></div>
+        <div className="range-block"><div className="range-label"><label htmlFor="prefix">REPEATED PROMPT PREFIX</label><strong>{line.repeatedPrefixPercent}%</strong></div><input id="prefix" type="range" min="0" max="90" value={line.repeatedPrefixPercent} onChange={(e) => update("repeatedPrefixPercent", Number(e.target.value))}/><div className="range-hint"><span>None</span><span>Share eligible for cache estimates</span><span>90%</span></div></div>
+        <div className="range-block"><div className="range-label"><label htmlFor="batch">BATCH-ELIGIBLE REQUESTS</label><strong>{line.batchEligiblePercent}%</strong></div><input id="batch" type="range" min="0" max="100" value={line.batchEligiblePercent} onChange={(e) => update("batchEligiblePercent", Number(e.target.value))}/><div className="range-hint"><span>Real time</span><span>Can tolerate async processing</span><span>All</span></div></div>
+        <div className="form-actions"><button className="button-quiet" onClick={reset}>Reset sample</button><button className="button-primary" onClick={save}>Save workload <span>↗</span></button></div>{notice && <p className="notice" role="status">{notice}</p>}
+      </div>
+      <aside className="result-panel"><div className="result-top"><div><p className="eyebrow">ESTIMATED MONTHLY SPEND</p><h3>Optimization snapshot</h3></div><span className="spark">✳</span></div><div className="savings-number">{money(result.monthlySavings)}<span>/ mo potential savings</span></div><div className="cost-compare"><div><span>Current estimate</span><strong>{money(result.currentMonthlyCost)}<small>/mo</small></strong></div><div className="compare-arrow">→</div><div><span>Optimized estimate</span><strong className="green">{money(result.optimizedMonthlyCost)}<small>/mo</small></strong></div></div><div className="bar-chart"><div className="bar-legend"><span><i className="legend-current"/> Current</span><span><i className="legend-opt"/> With levers</span></div><div className="bar-row"><span>Monthly</span><div className="bars"><i style={{ width: "100%" }}/><i style={{ width: `${Math.max(4, result.currentMonthlyCost ? result.optimizedMonthlyCost / result.currentMonthlyCost * 100 : 0)}%` }}/></div></div><div className="bar-foot"><span>$0</span><span>{money(result.currentMonthlyCost)}</span></div></div>
+        <div className="recommendation"><div className="rec-icon">↘</div><div><span className="rec-label">LOWER-COST FIT</span><strong>{result.lines[0]?.recommendedModel.provider} · {result.lines[0]?.recommendedModel.name}</strong><p>Meets your selected quality bar for this task.</p></div></div><div className="levers"><span>MODEL FIT</span><span>PROMPT CACHE</span><span>BATCH</span><span>ROUTING</span></div><p className="estimate-note">Illustrative catalogue and pricing for interface preview. Verify provider rates and model suitability before planning spend.</p></aside>
+    </section>
+    <footer><span>Meterline Lens <b>·</b> Make AI spend legible.</span><span>Estimates are directional; actual usage and provider terms vary.</span></footer>
+  </main>;
 }
