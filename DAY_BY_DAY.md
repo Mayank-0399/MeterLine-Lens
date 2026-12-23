@@ -17,7 +17,8 @@ This plan maps every requirement in the assignment brief to a work day. The work
 - [x] Create the Next.js App Router and TypeScript project structure.
 - [x] Add a responsive starting page and global styles.
 - [x] Add `.gitignore`, `.env.example`, TypeScript configuration, and CI workflow scaffold.
-- [ ] Install dependencies and generate a lockfile.
+- [x] Declare Next.js, React, TypeScript, Zod, and Tailwind dependencies and configure Tailwind's PostCSS plugin.
+- [ ] Install dependencies and generate a lockfile. The npm registry request stalled in this environment.
 - [ ] Run the initial app, lint, type check, and build. Installation was blocked by the environment approval usage limit, so these checks have not run.
 
 ### Product decisions and evidence setup
@@ -45,14 +46,15 @@ This plan maps every requirement in the assignment brief to a work day. The work
 
 ### Cost engine and tests
 - [ ] Define typed workload, model, price, quality-tier, and result data structures.
-- [ ] Implement base monthly input and output token cost per workload line.
-- [ ] Implement candidate ranking by task and user's quality requirement.
-- [ ] Implement prompt caching using repeated-prefix share and provider-specific cache prices.
-- [ ] Implement batch savings only for traffic allowed to wait up to 24 hours and supported by the provider.
-- [ ] Implement routing savings with an explicit easy-request split and rationale.
-- [ ] Apply the assignment's flat 20% committed-capacity discount.
-- [ ] Document lever order and prevent overlapping savings from being counted twice.
-- [ ] Add at least five cost-engine tests, including lever eligibility and no-double-counting cases.
+- [x] Define typed workload, model, price, quality-tier, and result data structures.
+- [x] Implement base monthly input and output token cost per workload line.
+- [x] Implement candidate ranking by task and user's quality requirement.
+- [x] Implement prompt caching using repeated-prefix share and provider-specific cache prices.
+- [x] Implement batch savings only for traffic allowed to wait up to 24 hours and supported by the provider.
+- [x] Implement routing savings with an explicit easy-request split and rationale.
+- [x] Apply the assignment's flat 20% committed-capacity discount.
+- [x] Document lever order and prevent overlapping savings from being counted twice.
+- [x] Add at least five cost-engine tests, including lever eligibility and no-double-counting cases. Tests are written but not yet run.
 - [ ] Add `PRICING_SOURCES.md` entries for every value actually used by the engine.
 
 ### Research conversations and daily record
@@ -75,11 +77,11 @@ This plan maps every requirement in the assignment brief to a work day. The work
 ### Plain-English intake
 - [ ] Implement a server-side LLM endpoint with bounded input, timeout, output size, and rate limits.
 - [ ] Put the full prompt and output contract in `PROMPTS.md`.
-- [ ] Validate structured model output against a runtime schema in code.
+- [x] Validate structured model output against a runtime schema in code.
 - [ ] Mark inferred values and show them for user review and editing before calculation.
 - [ ] Preserve the user's original description when intake fails.
 - [ ] Provide a clear manual fallback on provider error, timeout, invalid JSON, schema failure, or disabled AI.
-- [ ] Add at least two automated tests for valid and invalid AI output.
+- [x] Add automated tests for valid and invalid AI output. Tests are written but not yet run.
 - [ ] Record real prompt failure examples and fixes in `PROMPTS.md`.
 
 ### Research and daily record

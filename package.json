@@ -11,7 +11,7 @@
     "start": "next start",
     "lint": "eslint .",
     "typecheck": "tsc --noEmit",
-    "test": "node --import tsx --test tests/format-currency.test.ts"
+    "test": "node --import tsx --test tests/format-currency.test.ts tests/cost-engine.test.ts tests/intake-schema.test.ts"
   },
   "dependencies": {
     "next": "^16.5.3",

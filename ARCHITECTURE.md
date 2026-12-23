@@ -37,6 +37,8 @@ The intake endpoint is the only planned LLM feature. It should enforce a maximum
 
 The cost engine should read a versioned pricing catalogue with official source links and check dates. It should calculate each pricing lever in a documented order and avoid applying a saving twice. Reports should show relevant assumptions and the price data date.
 
+The current engine draft applies levers in this order: choose the lowest base-cost model meeting the task quality tier, estimate repeated-prefix cache cost, discount the batch-eligible share, route the configured easy-request share to a smallest-tier model, then apply the committed-capacity discount. Cache estimates assume the same prefix is reused on every request after its first write. Batch discounts do not stack with cache savings unless a provider source confirms they can. Batch and routing are applied to their eligible shares only. Savings can be negative when the quality requirement calls for a more expensive model or caching costs more than it saves. The implementation still needs source-backed catalogue data and a user-visible explanation of these assumptions.
+
 ## Latency and scaling
 
 Manual calculations and public report views should not call an LLM. This keeps those paths predictable and inexpensive. For 10,000 saved reports per day, keep application instances stateless, index report IDs and creation dates, use a suitable pooled Postgres connection strategy, and move email sending to a queue if synchronous delivery becomes a bottleneck. Measure real traffic before choosing database size or connection limits.
