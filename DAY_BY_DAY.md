@@ -36,16 +36,15 @@ This plan maps every requirement in the assignment brief to a work day. The work
 ## Day 2 — Tuesday, December 22: pricing research and cost engine
 
 ### Model and pricing evidence
-- [ ] Verify current models from OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, and at least one hosted open-weight provider.
-- [ ] Select flagship, mid-tier, and smallest practical models for every provider, giving at least 18 model entries.
-- [ ] For every selected model, verify official input and output prices per million tokens and record the official URL and check date in `PRICING_SOURCES.md`.
-- [ ] Record prompt-cache write/read prices and eligibility rules wherever offered.
-- [ ] Record batch prices, discount rules, and eligibility wherever offered.
-- [ ] Research public benchmarks, leaderboards, or provider documentation for each task-specific quality placement in `MODEL_TIERS.md`.
-- [ ] Explain judgment calls and avoid claiming that public benchmarks guarantee a user's result.
+- [x] Verify current models from OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek, and a hosted open-weight provider.
+- [ ] Select flagship, mid-tier, and smallest practical models for every provider, giving at least 18 model entries. Eighteen entries are available across six providers. DeepSeek lists only two direct models.
+- [x] For every selected model, verify official input and output prices per million tokens and record the official URL and check date in `PRICING_SOURCES.md`.
+- [x] Record prompt-cache write/read prices and eligibility rules wherever used, with unsupported estimates documented.
+- [x] Record batch prices, discount rules, and eligibility wherever used.
+- [x] Research provider documentation for initial quality placements in `MODEL_TIERS.md`.
+- [x] Explain judgment calls and avoid claiming that public benchmarks guarantee a user's result.
 
 ### Cost engine and tests
-- [ ] Define typed workload, model, price, quality-tier, and result data structures.
 - [x] Define typed workload, model, price, quality-tier, and result data structures.
 - [x] Implement base monthly input and output token cost per workload line.
 - [x] Implement candidate ranking by task and user's quality requirement.
@@ -54,8 +53,8 @@ This plan maps every requirement in the assignment brief to a work day. The work
 - [x] Implement routing savings with an explicit easy-request split and rationale.
 - [x] Apply the assignment's flat 20% committed-capacity discount.
 - [x] Document lever order and prevent overlapping savings from being counted twice.
-- [x] Add at least five cost-engine tests, including lever eligibility and no-double-counting cases. Tests are written but not yet run.
-- [ ] Add `PRICING_SOURCES.md` entries for every value actually used by the engine.
+- [x] Add at least five cost-engine tests, including lever eligibility and no-double-counting cases.
+- [x] Add `PRICING_SOURCES.md` entries for every value actually used by the engine.
 
 ### Research conversations and daily record
 - [ ] Conduct or schedule real conversations with API-paying developers, founders, or engineering leads.

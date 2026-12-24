@@ -107,10 +107,11 @@ function costAfterCacheAndBatch(line: WorkloadLine, model: ModelPrice): number {
   const afterCache = cachedMonthlyCost(line, model);
   const eligibleShare = line.batchEligiblePercent / 100;
   const discount = model.batchDiscount ?? 0;
+  if (discount === 0 || eligibleShare === 0) return afterCache;
   if (model.batchStacksWithCache) return afterCache * (1 - eligibleShare * discount);
 
-  const cacheSavings = beforeCache - afterCache;
-  return beforeCache - cacheSavings * (1 - eligibleShare) - beforeCache * eligibleShare * discount;
+  const batchCost = beforeCache * (1 - discount);
+  return afterCache * (1 - eligibleShare) + Math.min(afterCache, batchCost) * eligibleShare;
 }
 
 function validateLine(line: WorkloadLine): void {

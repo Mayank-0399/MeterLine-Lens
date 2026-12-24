@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import { describe, it } from "node:test";
 import { estimateWorkload, type ModelPrice, type WorkloadLine } from "../src/lib/cost-engine";
+import { modelCatalogue } from "../src/lib/model-catalogue";
 
 const catalogue: ModelPrice[] = [
   {
@@ -64,6 +65,33 @@ describe("estimateWorkload", () => {
   it("does not stack batch and cache discounts without provider support", () => {
     const result = estimateWorkload({ ...workload, repeatedPrefixPercent: 50, batchEligiblePercent: 50 }, catalogue, 0);
     assert.ok(Math.abs(result.optimizedMonthlyCost - 0.663625) < 1e-10);
+  });
+
+  it("keeps cache savings when a model has no batch discount", () => {
+    const noBatch = catalogue.map((model) => ({ ...model, batchDiscount: undefined }));
+    const none = estimateWorkload({ ...workload, repeatedPrefixPercent: 50 }, noBatch, 0);
+    const eligible = estimateWorkload({ ...workload, repeatedPrefixPercent: 50, batchEligiblePercent: 100 }, noBatch, 0);
+    assert.equal(eligible.optimizedMonthlyCost, none.optimizedMonthlyCost);
+  });
+
+  it("keeps the cheaper cache option when batch cannot stack", () => {
+    const strongCache = catalogue.map((model) => model.id === "mid"
+      ? { ...model, cacheWritePerMillion: 0, cacheReadPerMillion: 0, batchDiscount: 0.01 }
+      : model);
+    const cached = estimateWorkload({ ...workload, repeatedPrefixPercent: 100 }, strongCache, 0);
+    const batch = estimateWorkload({ ...workload, repeatedPrefixPercent: 100, batchEligiblePercent: 100 }, strongCache, 0);
+    assert.equal(batch.optimizedMonthlyCost, cached.optimizedMonthlyCost);
+    assert.equal(batch.savings.batchPricing, 0);
+  });
+
+  it("includes priced models from all six provider families", () => {
+    assert.equal(modelCatalogue.length, 18);
+    assert.equal(new Set(modelCatalogue.map((model) => model.provider)).size, 6);
+    assert.equal(new Set(modelCatalogue.map((model) => model.id)).size, 18);
+    for (const model of modelCatalogue) {
+      const result = estimateWorkload({ ...workload, currentModelId: model.id }, modelCatalogue, 0);
+      assert.ok(Number.isFinite(result.optimizedMonthlyCost));
+    }
   });
 
   it("routes only the configured easy-request share to a smaller model", () => {

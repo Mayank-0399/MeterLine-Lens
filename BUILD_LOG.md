@@ -18,3 +18,10 @@
 **Learned:** The savings calculation needs a fixed lever order so recommendations, cache, batch, routing, and commitment effects can be reconciled without double counting.
 **Stuck on:** The npm registry request stalled. Dependencies, type checking, and tests remain unverified, and the model catalogue still needs official prices and quality sources.
 **Tomorrow:** Verify current model prices and task-tier sources, install dependencies and generate the lockfile if registry access works, run the tests, then build the manual workload editor and results view.
+
+## Day 3 follow-up — 2026-12-23
+**Hours worked:** Additional time was not tracked. Confirm the actual total before submission.
+**Shipped today:** Installed dependencies and generated the lockfile. Added the interactive workload screen, a priced catalogue with source notes, and initial model tier judgments. Ran lint, type checking, tests and the production build.
+**Learned:** DeepSeek lists two direct models, and Gemini cache storage costs need a separate calculation. The catalogue records these limits.
+**Stuck on:** Real customer interviews and independent task evaluations remain outstanding. The multi-workload editor and AI intake are still pending.
+**Tomorrow:** Complete the workload editor and intake flow, then build the report and sharing experience.

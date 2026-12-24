@@ -1,10 +1,10 @@
 # Automated tests
 
-The assignment requires at least eight automated tests, including at least five cost-engine cases and two cases for validating LLM intake output. Eighteen test cases are now written across three files. They have not been run because dependencies have not been installed in this environment.
+The assignment requires at least eight automated tests, including at least five cost-engine cases and two cases for validating LLM intake output. Twenty-one test cases are written across three files.
 
 ## `tests/cost-engine.test.ts`
 
-Twelve cases cover input/output token arithmetic, quality-tier selection, cache pricing, cache price increases, batch eligibility, non-stacked cache and batch behavior, routing share, the commitment discount, a complete savings reconciliation, percentage validation, and duplicate model IDs. The catalogue in this file uses deliberately named example models and rates. It is test data and is not the product pricing catalogue.
+Fifteen cases cover input and output token arithmetic, quality selection, cache pricing, cache price increases, batch eligibility, non-stacked discounts, absent batch discounts, choosing the cheaper of cache and batch, routing share, commitment discounts, savings reconciliation, percentage validation, duplicate IDs, and catalogue coverage. Most cases use example rates. The catalogue coverage case exercises the product catalogue.
 
 ## `tests/intake-schema.test.ts`
 
