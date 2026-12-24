@@ -46,3 +46,5 @@ Manual calculations and public report views should not call an LLM. This keeps t
 ## Current status
 
 This is the intended design, not a description of a finished backend. Database persistence, rate limits, AI intake, email, public reports, and deployment remain to be implemented and verified.
+
+The manual editor and AI intake route are now implemented. Valid workspace inputs are stored in browser local storage. The intake route uses OpenAI structured output, validates the draft, and reserves a conservative cost in an atomic Upstash Redis script before calling the provider. It fails closed if the rate or budget store is unavailable. See [PROMPTS.md](PROMPTS.md) for limits and host requirements. Live provider and Redis integration still require configured credentials and verification. Report storage and email remain pending.

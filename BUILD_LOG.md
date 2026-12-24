@@ -25,3 +25,10 @@
 **Learned:** DeepSeek lists two direct models, and Gemini cache storage costs need a separate calculation. The catalogue records these limits.
 **Stuck on:** Real customer interviews and independent task evaluations remain outstanding. The multi-workload editor and AI intake are still pending.
 **Tomorrow:** Complete the workload editor and intake flow, then build the report and sharing experience.
+
+## Day 3 intake follow-up — 2026-12-23
+**Hours worked:** Additional time was not tracked. Confirm the actual total before submission.
+**Shipped today:** Added multiple workload editing, browser persistence, validation, an AI intake route, editable draft review, and manual fallback. Added Redis rate and budget reservations and documented setup.
+**Learned:** Provider output can be incomplete or invalid, so the user must review extracted fields and the server must validate them.
+**Stuck on:** Live OpenAI and Redis integration needs configured credentials and a production verification session. No real provider failure example has been recorded yet.
+**Tomorrow:** Finish report details, sharing and durable report storage.

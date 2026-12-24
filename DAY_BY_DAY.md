@@ -64,23 +64,23 @@ This plan maps every requirement in the assignment brief to a work day. The work
 ## Day 3 — Wednesday, December 23: workload input and AI intake
 
 ### Manual workload editor
-- [ ] Support multiple workload lines.
-- [ ] Capture current provider and model for each line.
-- [ ] Capture monthly requests, average input tokens, and average output tokens per request.
-- [ ] Capture task type: chat, classification/extraction, summarization, code generation, RAG/Q&A, or agentic/multi-step.
-- [ ] Capture quality need: must stay frontier, good enough, or cheapest that works.
-- [ ] Capture repeated-prefix percentage and batch-eligible percentage.
-- [ ] Validate required fields, number ranges, and percentages with clear accessible errors.
-- [ ] Persist form state across reloads.
+- [x] Support multiple workload lines.
+- [x] Capture current provider and model for each line.
+- [x] Capture monthly requests, average input tokens, and average output tokens per request.
+- [x] Capture task type: chat, classification/extraction, summarization, code generation, RAG/Q&A, or agentic/multi-step.
+- [x] Capture quality need: must stay frontier, good enough, or cheapest that works.
+- [x] Capture repeated-prefix percentage and batch-eligible percentage.
+- [x] Validate required fields, number ranges, and percentages with clear accessible errors.
+- [x] Persist valid form state across reloads.
 
 ### Plain-English intake
-- [ ] Implement a server-side LLM endpoint with bounded input, timeout, output size, and rate limits.
-- [ ] Put the full prompt and output contract in `PROMPTS.md`.
+- [x] Implement a server-side LLM endpoint with bounded input, timeout, output size, and rate limits.
+- [x] Put the full prompt and output contract in `PROMPTS.md`.
 - [x] Validate structured model output against a runtime schema in code.
-- [ ] Mark inferred values and show them for user review and editing before calculation.
-- [ ] Preserve the user's original description when intake fails.
-- [ ] Provide a clear manual fallback on provider error, timeout, invalid JSON, schema failure, or disabled AI.
-- [x] Add automated tests for valid and invalid AI output. Tests are written but not yet run.
+- [x] Mark inferred values and show them for user review and editing before calculation.
+- [x] Preserve the user's original description when intake fails.
+- [x] Provide a clear manual fallback on provider error, timeout, invalid JSON, schema failure, or disabled AI.
+- [x] Add automated tests for valid and invalid AI output.
 - [ ] Record real prompt failure examples and fixes in `PROMPTS.md`.
 
 ### Research and daily record

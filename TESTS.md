@@ -1,6 +1,6 @@
 # Automated tests
 
-The assignment requires at least eight automated tests, including at least five cost-engine cases and two cases for validating LLM intake output. Twenty-one test cases are written across three files.
+The assignment requires at least eight automated tests, including at least five cost-engine cases and two cases for validating LLM intake output. Twenty-seven test cases are written across four files.
 
 ## `tests/cost-engine.test.ts`
 
@@ -13,5 +13,9 @@ Two cases cover accepting a valid structured draft and rejecting out-of-range va
 ## `tests/format-currency.test.ts`
 
 Four cases cover whole-dollar formatting, cents, zero, and non-finite inputs.
+
+## `tests/workload-schema.test.ts`
+
+Six cases cover multiple workloads, invalid fields, invalid and oversized intake requests, a validated mocked provider response, and stopping when the budget is exhausted. These tests do not contact OpenAI or Redis.
 
 Run the suite with `npm test` after installing dependencies with `npm install`.

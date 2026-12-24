@@ -9,9 +9,11 @@ The repository contains the project plan and a working Next.js prototype. The cu
 The project targets Node.js 22 and npm.
 
 1. Install the dependencies with `npm install`.
-2. No environment variables are needed for the current local prototype. Copy `.env.example` only when configuring later integrations.
+2. Manual workloads need no environment variables. For AI intake, copy `.env.example` to `.env.local` and configure `OPENAI_API_KEY`, `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. AI stays unavailable if protection is not configured.
 3. Start the development server with `npm run dev`.
 4. Open `http://localhost:3000`.
+
+Workload edits are saved in the current browser after validation. AI descriptions are sent to OpenAI when you select **Draft with AI**. Review the extracted fields before adding them. See [PROMPTS.md](PROMPTS.md) for limits and deployment requirements.
 
 The local development server is currently available at `http://localhost:3000` while this session remains active. Stop it with Ctrl+C in its terminal.
 
