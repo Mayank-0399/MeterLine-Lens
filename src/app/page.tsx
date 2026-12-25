@@ -7,6 +7,8 @@ import { modelCatalogue, PRICING_CHECKED } from "@/lib/model-catalogue";
 import { intakeDraftSchema, type IntakeDraft } from "@/lib/intake-schema";
 import { newWorkload, workspaceSchema } from "@/lib/workload-schema";
 import { WorkloadFields } from "./workload-fields";
+import { ResultsDetails } from "./results-details";
+import { ShareReport } from "./share-actions";
 
 const sample: WorkloadLine = { ...newWorkload("primary"), name: "Customer support assistant", requestsPerMonth: 120000,
   inputTokensPerRequest: 1800, outputTokensPerRequest: 450, repeatedPrefixPercent: 35, batchEligiblePercent: 20, easyRequestPercent: 30 };
@@ -142,6 +144,7 @@ export default function Home() {
         <p className="estimate-note">Standard text pricing checked {PRICING_CHECKED}. Rates and suitability vary. See PRICING_SOURCES.md for assumptions.</p>
       </aside>
     </section>
+    {result && <><ResultsDetails result={result}/><ShareReport key={JSON.stringify(lines)} lines={lines}/></>}
     <footer><span>Meterline Lens <b>·</b> Make AI spend legible.</span><span>Estimates are directional. Actual usage and provider terms vary.</span></footer>
   </main>;
 }

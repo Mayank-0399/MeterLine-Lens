@@ -32,3 +32,10 @@
 **Learned:** Provider output can be incomplete or invalid, so the user must review extracted fields and the server must validate them.
 **Stuck on:** Live OpenAI and Redis integration needs configured credentials and a production verification session. No real provider failure example has been recorded yet.
 **Tomorrow:** Finish report details, sharing and durable report storage.
+
+## Day 4 work — 2026-12-23
+**Hours worked:** Not tracked. Confirm the actual time before submission.
+**Shipped today:** Added the savings breakdown, model comparisons, report snapshots, public links, social images and interest forms. Updated the checklist and storage notes.
+**Learned:** Public reports need separate data from private contact requests. The server replaces workload names before saving a report.
+**Stuck on:** Live Redis and social preview checks need configured services and a public deployment. The three customer conversations still need real participants.
+**Tomorrow:** Complete lead delivery and deployment setup, then verify the public report flow.

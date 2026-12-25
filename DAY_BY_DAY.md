@@ -91,21 +91,23 @@ This plan maps every requirement in the assignment brief to a work day. The work
 ## Day 4 — Thursday, December 24: results, reports, and sharing
 
 ### Results experience
-- [ ] Show current monthly cost, optimized monthly cost, and annual savings clearly.
-- [ ] Show every workload line's current model and cost, recommendation, savings, and a one-sentence reason.
-- [ ] Show the top three eligible model options per line with price, quality tier, and trade-off.
-- [ ] Show a chart breaking down downgrade, caching, batch, routing, and commitment effects.
-- [ ] Show assumptions and pricing check date so users can understand and challenge the estimate.
-- [ ] For savings above $1,000/month, explain Meterline's offer prominently and provide an optional call path.
-- [ ] For savings below $50/month or already efficient workloads, say so honestly and offer a price-drop signup.
-- [ ] Polish mobile and desktop layout, keyboard use, labels, contrast, and responsive charts.
+- [x] Show current monthly cost, optimized monthly cost, and annual savings clearly.
+- [x] Show every workload line's current model and cost, recommendation, savings, and a one-sentence reason.
+- [x] Show the top three eligible model options per line with price, quality tier, and trade-off.
+- [x] Show a chart breaking down downgrade, caching, batch, routing, and commitment effects.
+- [x] Show assumptions and pricing check date so users can understand and challenge the estimate.
+- [x] For savings above $1,000/month, explain Meterline's offer prominently and provide an optional call path.
+- [x] For savings below $50/month or already efficient workloads, say so honestly and offer a price-drop signup.
+- [x] Add responsive layouts, keyboard focus styles, labels and chart text. A deployed accessibility audit remains pending.
+
+Implementation is ready. Live Redis persistence and accessibility still need deployment checks.
 
 ### Saved reports and social previews
-- [ ] Add real backend persistence for saved reports and leads.
-- [ ] Generate an unguessable public report URL.
-- [ ] Ensure public report data excludes email and company name while showing models, volumes, and savings.
-- [ ] Generate a dynamic Open Graph image showing the savings figure.
-- [ ] Add Twitter/X card metadata and verify the public preview.
+- [x] Implement Redis persistence for reports and private interest requests. Live storage verification requires credentials.
+- [x] Generate an unguessable public report URL.
+- [x] Ensure public report data excludes email and company name while showing models, volumes, and savings.
+- [x] Generate a dynamic Open Graph image showing the savings figure.
+- [ ] Add Twitter/X card metadata and verify the public preview. Metadata is implemented. Live preview verification remains pending.
 - [ ] Finish all three real customer conversations and complete `CUSTOMER_CONVERSATIONS.md` with 150–300 words per interview, role, company stage, approximate spend, at least three direct quotes, surprise, and product change.
 
 ### Daily record

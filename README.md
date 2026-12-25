@@ -15,6 +15,12 @@ The project targets Node.js 22 and npm.
 
 Workload edits are saved in the current browser after validation. AI descriptions are sent to OpenAI when you select **Draft with AI**. Review the extracted fields before adding them. See [PROMPTS.md](PROMPTS.md) for limits and deployment requirements.
 
+## Shared reports
+
+Configure `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in `.env.local` to enable public reports and interest requests. Set `APP_URL` to the public origin in deployment so social cards use the correct address. On Vercel, the application uses the platform IP header for write limits. Other production hosts need a trusted IP integration before writes are enabled.
+
+Select **Create public report** after entering valid workloads. Anyone with the resulting link can view the saved estimates. The server replaces workload names with numbered labels and excludes email and company information. Reports are stored without an expiry, so configure durable Redis storage and backups. Interest requests are private, indexed in Redis, and expire after 90 days. Email delivery and price alert automation remain future work.
+
 The local development server is currently available at `http://localhost:3000` while this session remains active. Stop it with Ctrl+C in its terminal.
 
 ## Stack and decisions

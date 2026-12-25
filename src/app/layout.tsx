@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
 import "./workspace.css";
+import "./reports.css";
 
 export const metadata: Metadata = {
   title: "Meterline Lens | LLM cost optimizer",
