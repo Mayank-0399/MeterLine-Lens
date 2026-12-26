@@ -19,7 +19,7 @@ export function ResultsDetails({ result, pricingChecked = PRICING_CHECKED }: { r
     key, label: labels[key], value: result.lines.reduce((sum, line) => sum + line.savings[key], 0),
   }));
   const scale = Math.max(1, ...levers.map((item) => Math.abs(item.value)));
-  return <section className="details-section" aria-labelledby="details-heading">
+  return <section id="analysis" className="details-section" aria-labelledby="details-heading">
     <div className="section-heading"><div><p className="eyebrow">02 — COST ANALYSIS</p><h2 id="details-heading">Where savings come from</h2></div></div>
     <div className="details-grid">
       <div className="detail-card"><h3>Monthly savings breakdown</h3><p className="detail-muted">Each contribution is applied in order. A negative value increases cost.</p>

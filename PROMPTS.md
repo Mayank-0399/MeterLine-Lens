@@ -60,7 +60,7 @@ The server also enforces one to twenty lines, bounded text, nonnegative counts a
 
 The endpoint rejects oversized input before contacting the provider. It returns a manual entry message when credentials or protection are unavailable, limits are reached, the provider times out, or the output is invalid. The manual workspace remains usable.
 
-The automated test uses a synthetic oversized description to verify rejection. A real provider failure example still needs to be recorded after a configured live intake session. No live failure has been invented for this log.
+The automated route test sends a synthetic description containing 21,000 repeated characters and verifies a 400 response before contacting a provider. This reproduces a server-side input boundary failure. The streaming byte limit and the 4,000-character schema limit prevent the request from reaching the provider. A live provider failure still needs to be recorded after a configured intake session.
 
 ## Operational limits
 

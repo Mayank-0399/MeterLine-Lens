@@ -1,21 +1,23 @@
 # Automated tests
 
-The assignment requires at least eight automated tests, including at least five cost-engine cases and two cases for validating LLM intake output. Twenty-seven test cases are written across four files.
+Run `npm test` after `npm ci`. The suite uses Node’s test runner and tsx. It does not call paid providers or a real Redis instance. Also run `npm run lint`, `npm run typecheck` and `npm run build`.
 
 ## `tests/cost-engine.test.ts`
 
-Fifteen cases cover input and output token arithmetic, quality selection, cache pricing, cache price increases, batch eligibility, non-stacked discounts, absent batch discounts, choosing the cheaper of cache and batch, routing share, commitment discounts, savings reconciliation, percentage validation, duplicate IDs, and catalogue coverage. Most cases use example rates. The catalogue coverage case exercises the product catalogue.
+Fifteen cases cover monthly token arithmetic, selection by quality, frontier-only selection, cache write and read pricing, unfavorable cache costs, batch eligibility, non-stacking, absent batch discounts, choosing the cheaper cache option, catalogue coverage, routing share, commitment discounts, reconciliation, percentage validation and duplicate model IDs.
 
 ## `tests/intake-schema.test.ts`
 
-Two cases cover accepting a valid structured draft and rejecting out-of-range values and unexpected properties.
+Two cases accept a valid structured draft and reject out-of-range values or unexpected properties.
 
 ## `tests/format-currency.test.ts`
 
-Four cases cover whole-dollar formatting, cents, zero, and non-finite inputs.
+Four cases cover whole dollars, cents, zero and non-finite values.
 
 ## `tests/workload-schema.test.ts`
 
-Six cases cover multiple workloads, invalid fields, invalid and oversized intake requests, a validated mocked provider response, and stopping when the budget is exhausted. These tests do not contact OpenAI or Redis.
+Six cases cover multiple workloads, duplicate or invalid fields, invalid intake bodies, oversized bodies, a mocked valid provider response and stopping before a provider call when the daily budget is exhausted.
 
-Run the suite with `npm test` after installing dependencies with `npm install`.
+## `tests/report-email.test.ts`
+
+Four cases require consent, reject cross-site writes, fail closed without a trusted production IP and verify that a mocked email failure returns a saved link without putting private contact details in the public snapshot.

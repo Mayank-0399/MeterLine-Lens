@@ -1,11 +1,17 @@
 # Unit economics
 
-These numbers are planning assumptions, not Meterline's actual contract terms. Replace them with evidence from customer conversations and the sales team before treating the model as a forecast.
+These are planning assumptions in USD. They describe a hypothetical Meterline contract and acquisition experiment. Replace them with actual gross margin, conversion and sales costs when those figures are available.
 
-Assume a customer who converts uses $10,000 of API capacity per month and Meterline retains a 15% gross margin after upstream model costs. That would produce $1,500 monthly gross profit, or $18,000 annualized. To keep the customer-value calculation conservative, use a $12,000 annual contract value to allow for a gradual ramp or lower realized margin.
+## Contract and margin
 
-Acquisition has both cash and time costs. For a community launch, assume four hours of founder time at $60 per hour produces 20 qualified visitors. That is $240, or $12 per qualified visitor, before product and support costs. For a newsletter experiment, assume a $300 placement brings 100 qualified visitors, or $3 per visitor. These are test inputs and should be replaced with observed figures for each channel.
+Assume $12,000 in annual recurring contract revenue per customer and a 15% gross margin after upstream model costs. Annual gross profit is $1,800 per customer, or $150 per month at steady state. Allow another $300 for onboarding and $30 per month for support. First-year contribution before acquisition is then $1,140. An account using $10,000 in capacity each month would generate $1,500 monthly gross profit at the same margin. That is a larger usage scenario and should be modeled separately.
 
-For a simple funnel, assume 10% of completed reports lead to a booked call and 20% of calls become customers. One hundred completed reports would then produce 10 calls and two customers. At $12,000 annual contract value and a 15% gross margin, those two customers represent $3,600 in first-year gross profit before onboarding and support. A $300 channel test could be worthwhile under these assumptions, though the result depends heavily on customer fit and sales costs.
+## Channel costs
 
-At $12,000 annual contract value, reaching $1 million in annual recurring revenue requires about 84 active customers. If 2% of qualified reports become customers, roughly 4,200 reports are needed, averaging about 234 per month over 18 months. This is a demanding acquisition target. The calculator can support it by attracting teams with substantial API usage and making the Meterline handoff relevant, but it cannot create demand by itself. Revisit the funnel if actual report-to-call or call-to-customer conversion is below the assumptions, and include implementation and support costs before claiming profitability.
+For a community launch, assume four hours of founder time at $60 per hour yields 20 qualified visitors. The cost is $12 per visitor. For a newsletter test, assume a $300 placement yields 100 qualified visitors, or $3 each. Suppose half of qualified visitors complete a report, 10% of completed reports book a call and 20% of calls convert. That gives a 1% visitor-to-customer conversion rate. The implied acquisition cost is $1,200 per community customer and $300 per newsletter customer. These are expected values across larger samples. A small test can produce no customers.
+
+## Profitability and scale
+
+At $1,800 annual gross profit, gross-margin payback is eight months for community acquisition and two months for the newsletter. Including onboarding and support, first-year contribution after acquisition is negative $60 for the community channel and positive $840 for the newsletter. Sales time, churn and infrastructure can reduce those figures further.
+
+At $12,000 annual recurring revenue per active customer, 84 customers produce $1,008,000 ARR. At 2% report-to-customer conversion, reaching 84 customers requires 4,200 completed reports. Over 18 months that is about 234 reports per month, before churn. Monitor qualified reports, booked calls, conversion and retention. If real conversion or margin is lower, revisit channel spend and the revenue target before scaling.

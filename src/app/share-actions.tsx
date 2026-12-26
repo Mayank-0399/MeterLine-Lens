@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import type { WorkloadLine } from "@/lib/cost-engine";
 
 export function ShareReport({ lines }: { lines: WorkloadLine[] }) {
@@ -26,7 +26,50 @@ export function ShareReport({ lines }: { lines: WorkloadLine[] }) {
     <div className="share-buttons"><button className="button-primary" disabled={busy} onClick={save}>{busy ? "Saving…" : "Create public report"}</button>
       {path && <><a className="text-link" href={path}>Open report</a><button className="button-quiet" onClick={copy}>Copy link</button></>}</div>
     {status && <p role="status" className="notice">{status}</p>}
+    <EmailReport lines={lines}/>
   </div>;
+}
+
+function EmailReport({ lines }: { lines: WorkloadLine[] }) {
+  const [email, setEmail] = useState("");
+  const [company, setCompany] = useState("");
+  const [role, setRole] = useState("");
+  const [spend, setSpend] = useState("");
+  const [consent, setConsent] = useState(false);
+  const [status, setStatus] = useState("");
+  const [path, setPath] = useState("");
+  const [busy, setBusy] = useState(false);
+  const requestId = useRef<string | null>(null);
+  const resetRequest = () => { requestId.current = null; setPath(""); setStatus(""); };
+  const submit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault(); setBusy(true); setStatus("");
+    requestId.current ??= crypto.randomUUID();
+    try {
+      const response = await fetch("/api/leads", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, company: company || undefined, role: role || undefined, spend: spend || undefined,
+          lines, consent, requestId: requestId.current, reportId: path ? path.split("/").pop() : undefined }) });
+      const body = await response.json();
+      if (!response.ok) throw new Error(body.error || "Could not save your request.");
+      if (typeof body.path === "string") setPath(body.path);
+      setStatus(body.delivery === "sent" ? "Report email sent." : "Report saved. Email delivery is unavailable. Open the report or retry.");
+    } catch (error) { setStatus(error instanceof Error ? error.message : "Could not save your request."); }
+    finally { setBusy(false); }
+  };
+  return <details className="email-details"><summary>Email me this report</summary>
+    <p>Enter your email to receive the report link. Optional details help Meterline understand your needs.</p>
+    <form className="interest-form" onSubmit={submit}>
+      <label className="field">EMAIL<input type="email" required maxLength={254} value={email} onChange={(event) => { setEmail(event.target.value); resetRequest(); }}/></label>
+      <label className="field">COMPANY (OPTIONAL)<input maxLength={100} value={company} onChange={(event) => { setCompany(event.target.value); resetRequest(); }}/></label>
+      <label className="field">ROLE (OPTIONAL)<input maxLength={100} value={role} onChange={(event) => { setRole(event.target.value); resetRequest(); }}/></label>
+      <label className="field">MONTHLY LLM SPEND (OPTIONAL)<select value={spend} onChange={(event) => { setSpend(event.target.value); resetRequest(); }}>
+        <option value="">Choose a range</option><option value="under-1000">Under $1,000</option><option value="1000-10000">$1,000 to $10,000</option>
+        <option value="10000-50000">$10,000 to $50,000</option><option value="over-50000">Over $50,000</option></select></label>
+      <label className="consent-label"><input type="checkbox" required checked={consent} onChange={(event) => setConsent(event.target.checked)}/>
+        I agree to share these details with Meterline to deliver the report. Contact details are stored for up to 90 days.</label>
+      <button className="button-primary" disabled={busy} type="submit">{busy ? "Sending…" : path ? "Retry email" : "Send report email"}</button>
+      {status && <p className="notice" role="status">{status} {path && <a href={path}>Open report</a>}</p>}
+    </form>
+  </details>;
 }
 
 export function InterestForm({ interest }: { interest: "call" | "price-drop" }) {

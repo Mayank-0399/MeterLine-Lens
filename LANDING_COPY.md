@@ -14,26 +14,26 @@ Analyze my workload
 
 **Social proof**
 
-No customer quotes or logos are shown until real users have agreed to be featured.
+No customer quotes or logos are shown. Add verified testimonials only with permission.
 
 ## Frequently asked questions
 
 ### Is my data stored?
 
-You should be able to estimate a workload without entering an email. If you choose to save a report or request an email link, the details required to deliver it may be stored. Public report pages should leave out your email and company name. The final product must explain its retention policy before launch.
+Manual calculations run in your browser. Valid workload edits and your theme preference are saved in local browser storage. If you choose to create a public report, its model choices, volumes and estimates are stored without an expiry. Workload names are replaced with numbered labels. Contact details submitted for email or a call are stored separately for up to 90 days. AI intake sends your description to OpenAI when you request a draft.
 
 ### How accurate is the estimate?
 
-It is an estimate based on the token counts, request volume, model prices, and savings assumptions shown in the report. Prices and model behavior can change, and your real token use may differ. Check the cited price sources and test a recommended model against your own evaluation set before changing production traffic.
+The estimate uses your token counts, request volume, catalogue prices and the assumptions shown in the report. Prices and model behavior change. Check the linked sources and test recommendations on your own evaluation set before changing production traffic.
 
 ### Do I need to know my token counts?
 
-No. You can describe the workload in everyday language and review the suggested fields before calculating. You can also edit them or use the manual form.
+You can describe the workload in everyday language and review the suggested fields, or enter the values manually. Missing values need your attention before calculation.
 
 ### Will a cheaper model give the same answers?
 
-There is no guarantee. Model tiers are a starting point based on public information and task type. Your own prompts and quality requirements determine whether a switch is safe.
+There is no guarantee. The quality tiers are a starting point based on public information and task type. Your own prompts and quality requirements determine whether a switch is safe.
 
 ### Does the tool cost anything?
 
-The assignment calls for a free calculator with no account required to see results. Any later paid service or Meterline sales conversation should be optional and clearly identified.
+The calculator is free and requires no account. A conversation with Meterline is optional.

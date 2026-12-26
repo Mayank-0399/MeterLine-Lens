@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
-import "./globals.css";
-import "./workspace.css";
-import "./reports.css";
+import "./theme.css";
 
 export const metadata: Metadata = {
   title: "Meterline Lens | LLM cost optimizer",
@@ -10,5 +8,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
-  return <html lang="en"><body>{children}</body></html>;
+  return <html lang="en" data-theme="graphite" suppressHydrationWarning><head>
+    <script dangerouslySetInnerHTML={{ __html: `try{var t=localStorage.getItem("meterline-theme");if(["graphite","obsidian","midnight"].includes(t))document.documentElement.dataset.theme=t}catch(e){}` }}/>
+  </head><body>{children}</body></html>;
 }

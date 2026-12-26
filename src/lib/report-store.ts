@@ -27,6 +27,34 @@ async function redis(command: (string | number)[]): Promise<unknown> {
   return body.result;
 }
 
+export type ContactDetails = {
+  email: string;
+  company?: string;
+  role?: string;
+  spend?: string;
+};
+
+export async function reserveEmail(email: string, requestId: string): Promise<boolean> {
+  const script = `local existing = redis.call('GET', KEYS[1])
+if existing then if existing == ARGV[1] then return 1 else return 0 end end
+redis.call('SET', KEYS[1], ARGV[1], 'EX', 600)
+return 1`;
+  return await redis(["EVAL", script, "1", `meterline:mail-limit:${hash(email.toLowerCase())}`, requestId]) === 1;
+}
+
+export async function saveContactLead(details: ContactDetails, requestId: string, reportId: string, delivery: "pending" | "sent" | "failed"): Promise<void> {
+  const now = Date.now();
+  const record = JSON.stringify({ ...details, reportId, delivery, updatedAt: new Date(now).toISOString() });
+  const script = `redis.call('SET', KEYS[1], ARGV[1], 'EX', 7776000)
+redis.call('ZADD', KEYS[2], ARGV[2], ARGV[3])
+redis.call('ZREMRANGEBYSCORE', KEYS[2], '-inf', tonumber(ARGV[2]) - 7776000000)
+redis.call('EXPIRE', KEYS[2], 7776000)
+return 1`;
+  if (await redis(["EVAL", script, "2", `meterline:{leads}:${requestId}`, "meterline:{leads}:index", record, now, requestId]) !== 1) {
+    throw new Error("Contact could not be saved");
+  }
+}
+
 const LIMIT = `local n = tonumber(redis.call('GET', KEYS[1]) or '0')
 if n >= tonumber(ARGV[1]) then return 0 end
 redis.call('INCR', KEYS[1])

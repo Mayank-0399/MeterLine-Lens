@@ -1,53 +1,62 @@
 # Assignment checklist
 
-Deadline supplied by candidate is 27 December 2026. Brief says release + 6 days at 11:59 PM IST, with no late review. Target completion 26 December and verify submission on 27 December. Check the actual form deadline before submitting.
+Target submission is 27 December 2026 before 11:59 PM IST. Confirm the deadline on the submission form. Checked items reflect repository work or local verification. External evidence remains open until verified.
 
-## Product and experience
-- [x] Name and brand a free, useful, no-login web app for Meterline's LLM cost optimization audience.
-- [ ] Support current models from OpenAI, Anthropic, Google Gemini, Mistral, DeepSeek and a hosted open-weight provider such as Groq. Include flagship, mid-tier and smallest model for each provider. Verify availability and official prices during submission week.
-- [x] Support multiple workload lines. Capture provider/model, requests/month, average input and output tokens/request, task (chat, classification/extraction, summarisation, code generation, RAG/Q&A, agentic/multi-step), quality requirement (frontier, good enough, cheapest that works), repeated prefix share and batch-eligible share (up to 24 hours).
-- [x] Persist form state across reloads. Validate bounds and show accessible errors.
-- [x] Plain-English intake via server-side LLM with structured JSON and code-side schema validation. Show inferred fields for review and editing before calculating. Handle timeout, failure, invalid output and disabled AI with a clear manual fallback.
-- [x] Deterministic per-line cost engine using official input/output prices per million tokens. Recommend cheapest eligible model based on sourced task quality tiers.
-- [x] Calculate prompt caching using real provider cache prices and eligibility assumptions, batch savings on eligible traffic, routing easy requests to a small model with an explicit split and rationale, and an additional flat 20% committed-capacity discount.
-- [x] Apply levers in a documented order with no double counting. Show assumptions, caveats and unsupported discounts.
-- [x] Results show current and optimized monthly spend and annual savings, per-line current and recommended model/cost/change/reason, top three model options with price/tier/trade-off, and a chart of downgrade/cache/batch/routing contributions (also account for commitment).
-- [x] For >$1,000 monthly savings prominently explain Meterline's offer and provide a call path. For <$50 or efficient workloads honestly explain limited savings and offer price-drop signup.
-- [x] Make results visually polished, responsive, accessible and easy to share. Live accessibility verification remains pending.
-- [ ] Capture email after results, with optional company, role and monthly LLM spend. Store in real backend. Send transactional email with report link. Handle delivery failures.
-- [ ] Rate-limit both lead and LLM endpoints per IP, enforce max input length and a hard daily LLM spend ceiling <= $5 per key. Document limits and cap behavior. Protect against spoofed IPs and concurrent requests.
-- [ ] Give each report an unguessable public URL. Strip email and company from public data; show models, volumes and savings. Generate dynamic OG image with savings and Twitter/X card metadata. Implementation is ready; live preview verification remains pending.
+## Product
 
-## Engineering and delivery
-- [ ] Use TypeScript and a custom UI, no website builders or prebuilt dashboard templates. Keep secrets server-side, outside git and client bundles.
-- [ ] Deploy working public URL, verify mobile Lighthouse performance >=85, accessibility >=90 and best practices >=90.
-- [x] Add at least 8 automated tests, at least 5 for engine including no double counting and at least 2 for LLM validation. Document every test and run commands. (27 tests passed in the previous verification run.)
-- [ ] Configure .github/workflows/ci.yml for lint, type-check and tests on every push to main. Local lint, type-check, tests, and production build pass; remote GitHub Actions still needs verification.
-- [ ] Public GitHub repository with all required files and meaningful conventional commits on >=5 distinct calendar days within the six-day window.
-- [ ] README.md with 2–3 sentence overview, 3+ screenshots, demo video link, install/run/deploy/env instructions, five decisions with rationale and deployed URL.
-- [ ] ARCHITECTURE.md with diagram, intake-to-report flow, stack rationale, cost/latency bounds and scaling to 10,000 reports/day.
-- [ ] BUILD_LOG.md with six dated entries using exact required format, actual hours, shipped, learned, stuck and tomorrow. Record assumptions.
-- [ ] RETRO.md with five answers of 150–400 words each, including real bugs, reversed decision, failed intake example and fix, AI tool disclosure and mistake caught, and five justified self-ratings.
-- [ ] TESTS.md with file name, coverage and run instructions for every automated test.
-- [ ] PRICING_SOURCES.md with every price, cache read/write and batch pricing where applicable, official URL and date checked.
-- [ ] MODEL_TIERS.md with task-specific tiers, public benchmark/provider documentation for each placement and judgment notes.
-- [ ] PROMPTS.md with full prompts, output schema, rationale and actual failed attempts.
+- [x] Named, branded, free no-login LLM cost calculator.
+- [x] Catalogue covers OpenAI, Anthropic, Google, Mistral, DeepSeek and Together with official pricing sources. DeepSeek has two direct models, so its separate smallest tier is unavailable.
+- [x] Multiple workloads with provider/model, monthly requests, input and output tokens, task, quality, repeated prefix, batch eligibility and easy-request share.
+- [x] Browser persistence, bounds and accessible validation.
+- [x] Server-side structured AI intake, schema validation, editable review and manual fallback.
+- [x] Deterministic per-line costs and task-specific quality recommendations.
+- [x] Cache read/write prices, eligible batch savings, explicit routing and 20% committed capacity assumption.
+- [x] Ordered levers, no unsupported stacking, visible assumptions and limitations.
+- [x] Monthly and annual results, per-line recommendations, top three eligible models where available and savings breakdown.
+- [x] Optional Meterline call request for savings above $1,000 and price-update interest for limited savings.
+- [x] Responsive custom interface with Graphite, Obsidian and Midnight themes, system SF Pro preference, motion and reduced-motion support.
+- [x] Email after results, optional company, role and spend, private Redis storage, Resend delivery and saved-link fallback.
+- [x] Per-IP limits for lead and intake routes, bounded input and output, atomic $5 daily per-key intake reservation, trusted Vercel IP handling and fail-closed protection.
+- [x] Random public report links with private contact data excluded, dynamic Open Graph image and Twitter metadata.
+- [ ] Verify live accessibility, social preview, storage and email delivery.
 
-## Entrepreneurial deliverables
-- [ ] GTM.md (300–700 words) with exact target user, trigger/search, specific communities/newsletters/Discord/X lists, concrete zero-budget first 100 users in 30 days, Meterline-only channel and week-one targets.
-- [ ] UNIT_ECONOMICS.md (300–700 words) with contract and margin assumptions, CAC per GTM channel, report-to-call-to-customer conversion and profitability, and math to $1M ARR in 18 months.
-- [ ] CUSTOMER_CONVERSATIONS.md with three real 10–15 minute interviews of API-paying developers, founders or engineering leads, 150–300 words each. Record name/initials, role, company, approximate monthly spend, 3+ direct quotes, surprise and product change. Candidate must conduct these; do not fabricate.
-- [ ] LANDING_COPY.md with headline <=10 words, subheadline <=25 words, CTA, clearly labelled mocked social proof if used, five FAQs including data storage and accuracy.
-- [ ] METRICS.md (200–500 words) with North Star and why, three inputs, first instrumentation and a numeric pivot threshold.
+## Engineering and evidence
+
+- [x] TypeScript, React, Next.js and custom Tailwind-enabled styling, with server-only environment configuration and gitignore.
+- [x] CI workflow runs lint, type check, tests and build on pushes to main and pull requests.
+- [x] 31 automated tests, including engine and AI validation, pass locally. See [TESTS.md](TESTS.md).
+- [x] Local lint, type check and production build pass.
+- [ ] Verify the latest remote GitHub Actions run.
+- [ ] Deploy a public app and verify mobile Lighthouse performance at least 85, accessibility at least 90 and best practices at least 90.
+- [ ] Verify repository visibility and meaningful conventional commits across at least five actual calendar days.
+- [x] README overview, setup, environment, deployment instructions, five decisions, three real screenshots and a captioned screenshot walkthrough.
+- [ ] Add the verified deployed URL and a live screen recording if required by the evaluator.
+- [x] Architecture diagram, data flow, stack rationale, limits and 10,000 reports/day scaling plan.
+- [ ] Six dated build-log entries exist. Confirm untracked actual hours before submission.
+- [ ] Five retrospective answers drafted. Candidate should review personal reflections and ratings, and add a real live intake failure if available.
+- [x] Test instructions and coverage, pricing sources and dates, task tiers and judgment notes, full prompt and schema.
+- [ ] Verify current availability, pricing and tier evidence again during final release review.
+
+## Business documents
+
+- [x] GTM plan with target user, trigger, named channels, first 100 users and week-one targets.
+- [x] Unit economics with explicit assumptions, channel CAC, funnel, profitability and $1M ARR math.
+- [ ] Three real 10–15 minute customer interviews with accurate quotes and 150–300 words each.
+- [x] Landing copy with headline, subheadline, CTA, honest social proof and five FAQs.
+- [x] Metrics plan with North Star, inputs, instrumentation and numeric pivot threshold.
 
 ## Submission
-- [ ] Record demo video and add accessible link plus 3+ real screenshots.
-- [ ] Check public URL, share preview, email delivery, storage, rate limits and AI fallback in deployed environment.
-- [ ] Review all required filenames, word counts, tests, sources, logs and git dates. Ensure no secrets.
-- [ ] Submit one Google Form response with public GitHub repo URL and live deployed URL before deadline.
 
-## Optional, only after all MVP work
-- [ ] Live side-by-side answer spot-check with tight usage caps.
+- [x] Three real local app screenshots and a captioned video walkthrough are in `docs/`.
+- [ ] Configure production credentials and verified email sender, deploy and verify the public URL.
+- [ ] Verify live AI fallback, report creation, email, rate limits, privacy and social previews.
+- [ ] Confirm public repository, CI status, final source dates, git history and absence of secrets.
+- [ ] Submit one form response with both public repository and deployed URLs before the deadline.
+- [ ] Save the submission confirmation.
+
+## Optional after all MVP requirements
+
+- [ ] Live side-by-side answer spot-check with strict usage caps.
 - [ ] OpenAI/Anthropic usage CSV import.
 - [ ] Price-change alerts for saved reports.
 - [ ] Embeddable script widget.

@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { appOrigin, getReport } from "@/lib/report-store";
 import { formatUsd } from "@/lib/format-currency";
 import { ResultsDetails } from "../../results-details";
+import { ThemeSwitcher } from "../../theme-switcher";
 
 type Props = { params: Promise<{ id: string }> };
 export const dynamic = "force-dynamic";
@@ -29,7 +30,7 @@ export default async function ReportPage({ params }: Props) {
   if (!report) notFound();
   return <main className="app-shell">
     <header className="topbar"><Link className="brand" href="/"><span className="brand-mark">M</span><span>meterline<span className="brand-light"> / lens</span></span></Link>
-      <Link className="text-link" href="/">Open workspace</Link></header>
+      <div className="header-tools"><Link className="text-link" href="/">Open workspace</Link><ThemeSwitcher/></div></header>
     <section className="report-hero"><p className="eyebrow">SHARED COST REPORT</p><h1>Workload analysis</h1>
       <p>Created {report.createdAt.slice(0, 10)} · Pricing checked {report.pricingChecked}</p>
       <div className="report-stats"><div><span>Current monthly</span><strong>{formatUsd(report.result.currentMonthlyCost)}</strong></div>

@@ -9,6 +9,7 @@ import { newWorkload, workspaceSchema } from "@/lib/workload-schema";
 import { WorkloadFields } from "./workload-fields";
 import { ResultsDetails } from "./results-details";
 import { ShareReport } from "./share-actions";
+import { ThemeSwitcher } from "./theme-switcher";
 
 const sample: WorkloadLine = { ...newWorkload("primary"), name: "Customer support assistant", requestsPerMonth: 120000,
   inputTokensPerRequest: 1800, outputTokensPerRequest: 450, repeatedPrefixPercent: 35, batchEligiblePercent: 20, easyRequestPercent: 30 };
@@ -101,14 +102,14 @@ export default function Home() {
     setIntakeStatus("Reviewed workloads added.");
   };
   const reviewValid = review.length > 0 && workspaceSchema.safeParse(review.map((item) => item.line)).success;
-  return <main className="app-shell">
+  return <main className="app-shell min-h-screen">
     <header className="topbar"><Link className="brand" href="/" aria-label="Meterline Lens home"><span className="brand-mark">M</span><span>meterline<span className="brand-light"> / lens</span></span></Link>
-      <div className="top-meta"><span className="live-dot"/> COST WORKSPACE <span className="top-divider"/> v0.2</div></header>
+      <div className="header-tools"><nav className="top-nav" aria-label="Workspace navigation"><a href="#manual-workspace">Workspace</a><a href="#analysis">Analysis</a></nav><ThemeSwitcher/></div></header>
     <section className="hero"><div><p className="eyebrow">MODEL SPEND, MADE VISIBLE</p><h1>Make every token<br/><em>earn its place.</em></h1>
       <p className="hero-copy">Compare your AI workloads, explore pricing options, and see where your spend could come down.</p></div>
-      <div className="hero-orbit" aria-hidden="true"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit-core">✳</div><span className="orbit-label label-a">INPUT</span><span className="orbit-label label-b">OUTPUT</span><span className="orbit-label label-c">ROUTE</span></div></section>
-    <section className="intake-panel"><div><p className="eyebrow">OPTIONAL AI INTAKE</p><h2>Describe your workloads</h2>
-      <p>Send your description to OpenAI to create an editable draft. Avoid sensitive information. Manual entry is always available.</p></div>
+      <div className="hero-orbit select-none" aria-hidden="true"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><div className="orbit-core">✳</div><span className="orbit-label label-a">INPUT</span><span className="orbit-label label-b">OUTPUT</span><span className="orbit-label label-c">ROUTE</span></div></section>
+    <details className="intake-panel"><summary><span><span className="eyebrow">OPTIONAL AI INTAKE</span><strong>Describe your workloads</strong></span><span className="expand-icon" aria-hidden="true">+</span></summary><div className="intake-content">
+      <p>Send your description to OpenAI to create an editable draft. Avoid sensitive information. Manual entry is always available.</p>
       <label className="field">WORKLOAD DESCRIPTION<textarea maxLength={4000} value={description} onChange={(event) => setDescription(event.target.value)}
         placeholder="For example, we run 20,000 support chats per month with 1,500 input tokens each…"/></label>
       <button className="button-primary" disabled={busy || description.trim().length < 10} onClick={runIntake}>{busy ? "Preparing draft…" : "Draft with AI"} <span>↗</span></button>
@@ -122,10 +123,10 @@ export default function Home() {
           <button className="button-primary" disabled={!reviewValid} onClick={() => applyReview(true)}>Replace workspace</button></div>
         {!reviewValid && <p className="review-note">Choose a model and complete all required fields before applying.</p>}
       </div>}
-    </section>
+    </div></details>
     <div id="manual-workspace" className="section-heading"><div><p className="eyebrow">01 — YOUR WORKLOADS</p><h2>Workload workspace</h2></div><span className="autosave"><i/> {ready ? "Saved in this browser" : "Loading"}</span></div>
     <section className="workspace">
-      <div className="form-panel"><div className="panel-title"><span className="step-number">A</span><div><h3>Workload profile</h3><p>Select a workload to edit its inputs.</p></div></div>
+      <div className="form-panel min-w-0"><div className="panel-title"><span className="step-number">A</span><div><h3>Workload profile</h3><p>Select a workload to edit its inputs.</p></div></div>
         <div className="workload-tabs" aria-label="Workloads">{lines.map((line, index) => <button key={line.id} aria-pressed={line.id === current.id} onClick={() => setSelected(line.id)}>{index + 1}. {line.name || "Untitled"}</button>)}</div>
         <WorkloadFields line={current} onChange={update}/>
         {!validation.success && <div className="error-box" role="alert"><strong>Check your workload inputs</strong><ul>{validation.error.issues.map((issue, index) => <li key={index}>Workload {typeof issue.path[0] === "number" ? issue.path[0] + 1 : ""} · {issue.message}</li>)}</ul></div>}
@@ -133,8 +134,8 @@ export default function Home() {
           <button className="button-primary" disabled={lines.length >= 20} onClick={add}>Add workload <span>+</span></button></div>
         {storageNotice && <p role="status" className="notice">{storageNotice}</p>}
       </div>
-      <aside className="result-panel"><div className="result-top"><div><p className="eyebrow">ESTIMATED MONTHLY SPEND</p><h3>Optimization snapshot</h3></div><span className="spark">✳</span></div>
-        {result ? <><div className="savings-number">{money(result.monthlySavings)}<span>/ mo potential savings</span></div>
+      <aside className="result-panel min-w-0"><div className="result-top"><div><p className="eyebrow">ESTIMATED MONTHLY SPEND</p><h3>Optimization snapshot</h3></div><span className="spark">✳</span></div>
+        {result ? <><div className="savings-number tabular-nums">{money(result.monthlySavings)}<span>/ mo potential savings</span></div>
           <div className="cost-compare"><div><span>Current estimate</span><strong>{money(result.currentMonthlyCost)}<small>/mo</small></strong></div><div className="compare-arrow">→</div><div><span>Optimized estimate</span><strong className="green">{money(result.optimizedMonthlyCost)}<small>/mo</small></strong></div></div>
           <p className="annual-total">{money(result.annualSavings)} potential annual savings</p>
           <div className="bar-chart"><div className="bar-legend"><span><i className="legend-current"/> Current</span><span><i className="legend-opt"/> With levers</span></div>

@@ -1,51 +1,74 @@
 # Meterline Lens
 
-Meterline Lens helps engineering teams see where their language-model API spend comes from and whether a different model or pricing option could lower it. A user describes one or more workloads, reviews the assumptions, and gets a cost comparison they can inspect and share.
-
-The repository contains the project plan and a working Next.js prototype. The current screen has an editable workload form, live cost comparison, a recommendation, and responsive custom styling. It uses an illustrative three-model catalogue for interface development; provider pricing and full catalog coverage still need verification before estimates can be treated as production data.
+Meterline Lens is a free, no-login calculator for comparing LLM API workloads and estimating practical cost savings. Teams can review model choices, pricing assumptions and savings levers, then optionally save a public report or request an email link.
 
 ## Run locally
 
-The project targets Node.js 22 and npm.
+Use Node.js 22.13 or newer and npm.
 
-1. Install the dependencies with `npm install`.
-2. Manual workloads need no environment variables. For AI intake, copy `.env.example` to `.env.local` and configure `OPENAI_API_KEY`, `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN`. AI stays unavailable if protection is not configured.
-3. Start the development server with `npm run dev`.
-4. Open `http://localhost:3000`.
+```powershell
+npm ci
+npm run dev
+```
 
-Workload edits are saved in the current browser after validation. AI descriptions are sent to OpenAI when you select **Draft with AI**. Review the extracted fields before adding them. See [PROMPTS.md](PROMPTS.md) for limits and deployment requirements.
+Open http://localhost:3000. The manual calculator works without credentials. Select Graphite, Obsidian or Midnight in the header to change the dark theme. Valid workload edits and the theme persist in the current browser.
 
-## Shared reports
+## Environment
 
-Configure `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in `.env.local` to enable public reports and interest requests. Set `APP_URL` to the public origin in deployment so social cards use the correct address. On Vercel, the application uses the platform IP header for write limits. Other production hosts need a trusted IP integration before writes are enabled.
+Copy `.env.example` to `.env.local` for optional integrations. Never commit the local file.
 
-Select **Create public report** after entering valid workloads. Anyone with the resulting link can view the saved estimates. The server replaces workload names with numbered labels and excludes email and company information. Reports are stored without an expiry, so configure durable Redis storage and backups. Interest requests are private, indexed in Redis, and expire after 90 days. Email delivery and price alert automation remain future work.
+| Variable | Purpose |
+| --- | --- |
+| `OPENAI_API_KEY` | Dedicated server-side key for optional AI intake |
+| `UPSTASH_REDIS_REST_URL` | Upstash Redis REST endpoint for reports, leads and limits |
+| `UPSTASH_REDIS_REST_TOKEN` | Redis REST token |
+| `RESEND_API_KEY` | Transactional email API key |
+| `EMAIL_FROM` | Sender on a domain verified with Resend |
+| `APP_URL` | Canonical app origin, such as http://localhost:3000 |
 
-The local development server is currently available at `http://localhost:3000` while this session remains active. Stop it with Ctrl+C in its terminal.
+AI intake requires OpenAI and Redis. Saved reports require Redis. Report email requires Redis and Resend. If AI is unavailable, manual entry remains available. Production writes require a trusted platform IP header, currently supported on Vercel.
 
-## Stack and decisions
+## Verification
 
-- **Next.js and TypeScript** keep the interface and server endpoints in one typed application.
-- **Postgres** is proposed for saved reports and leads so report links can work across devices.
-- **A server-side LLM call** is reserved for turning a plain-English description into draft workload fields. The user reviews those fields before calculation.
-- **Deterministic application code** will calculate costs and savings. The language model will not choose prices or do the arithmetic.
-- **Tailwind CSS with custom React components** will keep the responsive interface consistent without relying on a prebuilt dashboard template. The visual direction is polished, with purposeful motion and clear graphics that make the savings breakdown easy to understand.
-
-These are initial design choices. Provider setup and deployment still need to be completed and tested.
-
-## Project notes
-
-- [Assignment checklist](CHECKLIST.md)
-- [Six-day plan](PLAN.md)
-- [Architecture](ARCHITECTURE.md)
-- [Pricing sources](PRICING_SOURCES.md)
-- [Model tiers](MODEL_TIERS.md)
-- [Tests](TESTS.md)
-
-## Demo and screenshots
-
-The prototype is running locally. Add at least three screenshots and a demo video link after the complete product flow and deployed environment are ready.
+```powershell
+npm run lint
+npm run typecheck
+npm test
+npm run build
+```
 
 ## Deployment
 
-No deployed URL is available yet. The current proposal is to deploy the Next.js application to Vercel and use managed Postgres and transactional email services. Confirm the final providers and deployment settings in `ARCHITECTURE.md` before launch.
+Import the repository into Vercel as a Next.js project. Set the environment variables above in the production environment and set `APP_URL` to the final HTTPS origin. Verify the sender domain in Resend and enable durable Redis storage and backups. Deploy, then verify intake, report creation, public previews, email delivery and rate limits. Run a mobile Lighthouse audit against the public URL.
+
+Repository https://github.com/Mayank-0399/MeterLine-Lens
+
+Deployment URL is pending configuration and verification.
+
+## Design decisions
+
+1. **Deterministic arithmetic** keeps estimates reproducible and testable.
+2. **AI for intake only** lets users review inferred inputs before calculation.
+3. **Versioned price sources** make each estimate easier to audit.
+4. **Separate contact records** keep private information out of public reports.
+5. **Shared dark design variables** keep responsive controls, charts and motion consistent across themes. Reduced-motion preferences are respected.
+
+## Demo and screenshots
+
+The screenshots below come from the running local app. The captioned walkthrough is a 12-second video rendered from these real screenshots. The email and public report integrations require the configured services described above.
+
+[Watch or download the walkthrough](docs/meterline-walkthrough.avi)
+
+![Graphite workload workspace](docs/screenshots/01-workspace.png)
+
+![Obsidian dark theme](docs/screenshots/02-obsidian.png)
+
+![Savings breakdown and assumptions](docs/screenshots/03-savings-breakdown.png)
+
+## Project documents
+
+- [Assignment checklist](CHECKLIST.md) and [day-by-day plan](DAY_BY_DAY.md)
+- [Architecture](ARCHITECTURE.md), [pricing sources](PRICING_SOURCES.md) and [model tiers](MODEL_TIERS.md)
+- [Intake prompts](PROMPTS.md) and [tests](TESTS.md)
+- [Go-to-market](GTM.md), [unit economics](UNIT_ECONOMICS.md), [metrics](METRICS.md) and [landing copy](LANDING_COPY.md)
+- [Customer conversations](CUSTOMER_CONVERSATIONS.md), [build log](BUILD_LOG.md) and [retrospective](RETRO.md)
