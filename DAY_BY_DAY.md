@@ -51,7 +51,7 @@ The working schedule is 21–26 December 2026, with submission on 27 December. D
 - [x] Complete architecture, test coverage, README and retrospective drafts.
 - [x] Capture three real screenshots and render a captioned walkthrough.
 - [ ] Review retrospective and recorded hours with the candidate.
-- [ ] Verify GitHub visibility, distinct commit dates and remote CI.
+- [x] Verify public GitHub visibility, five distinct local commit dates and a successful remote CI run.
 - [ ] Run deployed Lighthouse and live integration checks after deployment.
 
 ## Submission — 27 December

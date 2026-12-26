@@ -26,10 +26,10 @@ Target submission is 27 December 2026 before 11:59 PM IST. Confirm the deadline 
 - [x] CI workflow runs lint, type check, tests and build on pushes to main and pull requests.
 - [x] 31 automated tests, including engine and AI validation, pass locally. See [TESTS.md](TESTS.md).
 - [x] Local lint, type check and production build pass.
-- [ ] Verify the latest remote GitHub Actions run.
+- [x] GitHub Actions succeeded for release commit `c79464e`. See [CI run](https://github.com/Mayank-0399/MeterLine-Lens/actions/runs/51966557517).
 - [ ] Deploy a public app and verify mobile Lighthouse performance at least 85, accessibility at least 90 and best practices at least 90.
 - [x] Local Git history contains meaningful commits dated 21, 23, 24, 25 and 26 December.
-- [ ] Verify public repository visibility and that the remote contains the final commit.
+- [x] GitHub API confirms the repository is public and the release commit was pushed.
 - [x] README overview, setup, environment, deployment instructions, five decisions, three real screenshots and a captioned screenshot walkthrough.
 - [ ] Add the verified deployed URL and a live screen recording if required by the evaluator.
 - [x] Architecture diagram, data flow, stack rationale, limits and 10,000 reports/day scaling plan.
