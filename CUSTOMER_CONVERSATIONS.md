@@ -1,49 +1,47 @@
 # Customer conversations
 
-The assignment asks for notes from three real conversations with people who pay for LLM APIs. Each conversation should last 10–15 minutes. Do not fill these sections with invented participants or quotes. Ask permission to record notes, then summarize what the person actually said.
+The assignment asks for three real conversations with people who pay for LLM APIs. Aim for 10 to 15 minutes each. Ask permission to take notes and use exact quotes only with permission. No interviews are recorded here yet.
 
 ## Conversation 1
 
-- **Date and duration:** To be completed after the interview
-- **Name or initials:** To be completed
-- **Role and company stage:** To be completed
-- **Approximate monthly LLM spend:** To be completed
-- **Three direct quotes:** Add exact words from the conversation
-- **What surprised me:** To be completed
-- **What changed in the product:** To be completed, or explain why nothing changed
-- **Notes (150–300 words):** To be written from the real conversation
+- Date and duration — Pending
+- Name or agreed initials — Pending
+- Role and company stage — Pending
+- Approximate monthly LLM spend — Pending
+- Three exact quotes — Pending
+- What surprised me — Pending
+- Product change or reason for no change — Pending
+- Notes, 150 to 300 words — Pending
 
 ## Conversation 2
 
-- **Date and duration:** To be completed after the interview
-- **Name or initials:** To be completed
-- **Role and company stage:** To be completed
-- **Approximate monthly LLM spend:** To be completed
-- **Three direct quotes:** Add exact words from the conversation
-- **What surprised me:** To be completed
-- **What changed in the product:** To be completed, or explain why nothing changed
-- **Notes (150–300 words):** To be written from the real conversation
+- Date and duration — Pending
+- Name or agreed initials — Pending
+- Role and company stage — Pending
+- Approximate monthly LLM spend — Pending
+- Three exact quotes — Pending
+- What surprised me — Pending
+- Product change or reason for no change — Pending
+- Notes, 150 to 300 words — Pending
 
 ## Conversation 3
 
-- **Date and duration:** To be completed after the interview
-- **Name or initials:** To be completed
-- **Role and company stage:** To be completed
-- **Approximate monthly LLM spend:** To be completed
-- **Three direct quotes:** Add exact words from the conversation
-- **What surprised me:** To be completed
-- **What changed in the product:** To be completed, or explain why nothing changed
-- **Notes (150–300 words):** To be written from the real conversation
+- Date and duration — Pending
+- Name or agreed initials — Pending
+- Role and company stage — Pending
+- Approximate monthly LLM spend — Pending
+- Three exact quotes — Pending
+- What surprised me — Pending
+- Product change or reason for no change — Pending
+- Notes, 150 to 300 words — Pending
 
-## Interview guide
+## Questions to ask
 
-Invite a developer, founder or engineering lead who pays for LLM APIs. Ask whether they can spare 10–15 minutes and whether you may take notes. Let them choose whether to share their name or initials and approximate spend.
+1. What LLM workloads do you run and who owns the bill?
+2. Roughly what do you spend each month? What changed it recently?
+3. How do you decide if a cheaper model is good enough?
+4. Which savings options have you tried? What got in the way?
+5. Looking at this sample estimate, what feels unclear?
+6. What would make the report worth sharing with your team?
 
-1. What LLM workloads do you run, and who owns the monthly bill?
-2. Roughly what do you spend each month, and what caused the last change?
-3. How do you decide whether a cheaper model is good enough?
-4. Which savings options have you tried, and what prevented others?
-5. Review a sample estimate together. Which assumption or recommendation feels unclear?
-6. What would make this report useful enough to share with your team?
-
-Record exact words only when the participant agrees. Summarize surprises and concrete product changes after each conversation. Keep private contact details outside the repository.
+After each chat, write what you learned while it is fresh. Keep private contact details outside the repository.

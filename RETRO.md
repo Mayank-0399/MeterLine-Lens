@@ -1,33 +1,39 @@
 # Retrospective
 
-This draft records the work visible in the repository. Review the first-person reflections and self-ratings before submitting.
+This is a draft reflection based on the work in the repo. Review the personal details and ratings before submitting.
 
 ## 1. Hardest bug
 
-The hardest issue was keeping the savings calculation internally consistent when several pricing options applied to the same traffic. A simple sum of the advertised discounts would exaggerate the result. Cache pricing can even increase cost when a prefix is written but rarely reused. I checked the intermediate costs and made each lever operate on the traffic that remained after the previous decision. Where a provider did not support stacking, the engine compares the available alternatives.
+The tricky part was making the discounts add up. Cache and batch savings can overlap, and a cache miss can cost more than regular input. I kept the cost after each step so the breakdown can be checked against the final number.
 
-The cost-engine tests now cover unfavorable cache prices, absent batch discounts, overlapping discounts, routing shares and the final commitment adjustment. A reconciliation test checks that the individual contributions add up to the total change. The experience taught me to make assumptions visible alongside the result. A convincing chart can still mislead someone if the arithmetic behind it is difficult to inspect. I would keep the reconciliation test whenever a new pricing lever is added and compare the intermediate values with a small hand calculation.
+The engine tests cover overlap, missing discounts, routing and the final capacity step. One test checks that the contributions add up to the total change. Next time I would write a small hand calculation before building the chart.
 
-## 2. Reversed decision
+## 2. A decision I changed
 
-The first architecture draft proposed Postgres for reports and leads. Once the intake protection used Upstash Redis, I chose to store report snapshots and private lead records through the same service. The immediate product needed random-ID lookups, expiration for contact records and atomic counters. Redis already supported those operations through its REST API, which reduced the number of services needed for the first deployment.
+The early plan used Postgres for reports. Redis was already needed for the intake limits, so I used it for report snapshots and separate contact records too. That made the first version simpler to run.
 
-The trade-off is that Redis is less convenient for relational analysis and long-term reporting. Reports now have no expiry, so storage growth and backups need attention. Lead records have a separate index and a 90-day lifetime. If the product later needs complex reporting, durable deletion workflows or extensive customer relationships, I would revisit a relational store. The choice reflects the current workload and should be revisited using measured volume. Before a wider rollout I would measure snapshot size, retention needs and backup recovery time, then compare those costs with a managed relational service.
+The trade-off is that relational queries are harder. Reports currently have no expiry. Before scaling, I would measure snapshot size and test backups and deletion. A relational store may make sense if reporting needs grow.
 
-## 3. Intake failure and recovery
+## 3. An intake failure
 
-A reproducible boundary failure was a request containing a description of 21,000 repeated characters. The automated intake test sends that synthetic request to the actual route and expects a 400 response before any provider call. This is a test input, not a recorded customer conversation or a live model response. It showed why a character limit in the form alone cannot protect a server endpoint.
+The automated route test sends 21,000 repeated characters. The route returns 400 before calling a provider. It is a synthetic test, and it showed why the server needs its own size limit.
 
-The route now bounds the streamed body, validates the parsed description and limits the output tokens. Structured output is checked again against the application schema. Unknown values remain available for review, and the original description is retained when intake fails. The form also keeps the original description available for manual entry. A configured live provider failure has not yet been recorded. Before release I would test a representative description with missing token counts and record the actual response and any correction with sensitive details removed.
+The form keeps the description when intake fails. The user can still enter the values by hand. A real provider failure has not been recorded yet. After configuring the service, I would test a timeout or invalid response and record what happened without keeping private text.
 
-## 4. AI coding tools
+## 4. Using AI tools
 
-Codex assisted with implementation, tests, documentation and the visual redesign. I used the repository files and command results to verify changes. The tool was useful for finding related components and keeping the interface, API and documentation aligned. I still needed to inspect the calculation assumptions, privacy boundaries and the behavior when services were unavailable.
+Codex helped with implementation, tests, docs and UI work. I checked the code and ran the project checks. A useful lesson was that a polished screen can still hide an unclear assumption.
 
-One concrete mistake caught during the redesign was an outdated README that described an illustrative three-model prototype even though the repository contained a larger priced catalogue and a working editor. I replaced the stale description and documented the actual services. I also checked the production build after changing the intake panel markup. Generated code and prose can sound complete while missing a dependency or describing an earlier state. Passing tests help, but they do not verify live email delivery, provider access or customer interviews. For that reason I kept the release checklist explicit about external verification and the evidence that still needs a person.
+The calculator keeps its arithmetic in code. AI only drafts the inputs, and the user reviews them. Live service checks and customer interviews still need real evidence.
 
 ## 5. Self-ratings
 
-These are provisional ratings for the candidate to review. **Discipline 7/10** reflects the checklist and meaningful commits, with gaps in actual hours and daily records. **Code quality 8/10** reflects the typed schemas, deterministic engine and automated checks, with live integration testing still outstanding. **Design sense 8/10** reflects the responsive dark themes, clear hierarchy and reduced-motion support, with a deployed accessibility audit still needed.
+These are suggested ratings to review personally.
 
-**Problem-solving 8/10** reflects the sequential savings calculation, failure handling and shared rate limits. **Product thinking 7/10** reflects the useful free workflow and optional handoff, with customer discovery still unverified. The next improvement is to collect real interview evidence and measure how people use the results. These scores describe the current implementation and should change if the candidate’s own assessment or further testing provides better evidence. I would prioritize a real user session and a deployed accessibility check before raising the design or product scores. I would also measure whether people understand the assumptions before changing these ratings.
+- Discipline — 7/10. The plan and commits are useful. The time log has gaps.
+- Code quality — 8/10. Typed inputs and tests cover the main paths. Live integrations need verification.
+- Design — 8/10. The app has responsive dark themes, charts and keyboard controls. A deployed accessibility audit is still open.
+- Problem-solving — 8/10. The cost breakdown and failure handling address important edge cases.
+- Product thinking — 7/10. The free calculator is useful on its own. Real customer feedback is still missing.
+
+I would raise these scores only after collecting user feedback and checking the live flows.

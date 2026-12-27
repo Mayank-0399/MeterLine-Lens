@@ -41,7 +41,8 @@ The working schedule is 21–26 December 2026, with submission on 27 December. D
 - [x] Complete carried-forward lead capture, optional details, transactional email and failure recovery.
 - [x] Implement and document IP limits, bounded inputs and atomic daily AI reservations.
 - [x] Finish GTM, unit economics, landing copy and metrics drafts.
-- [ ] Configure production services and deploy.
+- [x] Deploy the app to Vercel on 27 December.
+- [ ] Configure production services.
 - [ ] Verify actual hours, live delivery and storage.
 
 ## Day 6 — 26 December
@@ -57,7 +58,8 @@ The working schedule is 21–26 December 2026, with submission on 27 December. D
 ## Submission — 27 December
 
 - [ ] Confirm the exact form deadline and complete the three real interviews.
-- [ ] Verify public repository and deployed application URLs.
+- [x] Verify the public repository and [deployed application](https://meterline-lens.vercel.app).
+- [x] Record the latest UI work and deployment in [BUILD_LOG.md](BUILD_LOG.md).
 - [ ] Verify live report, email, AI fallback, limits and social preview.
 - [ ] Submit one Google Form response and save the confirmation.
 

@@ -1,9 +1,27 @@
-# Six-day plan
+# Delivery plan
 
-The detailed checklist is in `DAY_BY_DAY.md`. It assigns every product, engineering, research, business, documentation, and submission requirement from the assignment brief to a day.
+The detailed tasks are in [DAY_BY_DAY.md](DAY_BY_DAY.md). The final status is in [CHECKLIST.md](CHECKLIST.md), and the work record is in [BUILD_LOG.md](BUILD_LOG.md).
 
-The current working schedule is December 21–26, 2026 for the six build days, with submission planned for December 27. The brief says the deadline is release date plus six days at 11:59 PM IST. Confirm the exact deadline shown in the Google Form and finish before it. Keep a dated build-log entry and a meaningful conventional commit on each build day, and never record work or interviews that did not happen.
+## Schedule
 
-## Today: Day 1
+The build window ran from 21 to 26 December 2026. Submission was planned for 27 December. Confirm the exact deadline in the form before submitting.
 
-The assignment review, requirement checklist, repository initialization, first app scaffold, initial architecture notes, and deliverable drafts are complete. Remaining Day 1 setup includes verifying the deadline, installing and locking dependencies, running the starter app and checks, arranging real customer conversations, recording actual hours, and committing the final Day 1 update. Dependency installation is currently blocked by the environment's approval usage limit, so carry it into the first available session on Day 2.
+| Day | Focus |
+| --- | --- |
+| 1 | Read the brief, start the repo and set up the app |
+| 2 | Plan pricing research and engine work |
+| 3 | Build the cost engine and validate inputs |
+| 4 | Finish the editor, intake and results |
+| 5 | Add reports, sharing and business documents |
+| 6 | Polish the UI, test and prepare release evidence |
+| 7 | Deploy, check the live page and prepare submission |
+
+Some tasks moved between sessions. The build log records the commit dates and leaves untracked hours open.
+
+## Remaining work
+
+- Configure production service credentials and test the optional flows.
+- Run the deployed mobile audit and record the scores.
+- Complete three real customer conversations with permission.
+- Confirm actual hours, review the retrospective and submit the form once.
+- Save the submission confirmation.

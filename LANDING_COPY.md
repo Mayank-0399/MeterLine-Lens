@@ -1,39 +1,39 @@
-# Landing page copy
+# Landing copy
 
-**Headline**
+## Headline
 
 See where your LLM budget can go further.
 
-**Subheadline**
+## Subheadline
 
-Describe your workload, compare model and pricing options, and review the assumptions behind every estimate.
+Compare your current workload with a few cost options. See the assumptions behind every estimate and decide what to test next.
 
-**Primary call to action**
+## Primary action
 
 Analyze my workload
 
-**Social proof**
+## Social proof
 
-No customer quotes or logos are shown. Add verified testimonials only with permission.
+There are no verified customer quotes or logos to show yet. Add them only with permission.
 
-## Frequently asked questions
+## Questions
 
 ### Is my data stored?
 
-Manual calculations run in your browser. Valid workload edits and your theme preference are saved in local browser storage. If you choose to create a public report, its model choices, volumes and estimates are stored without an expiry. Workload names are replaced with numbered labels. Contact details submitted for email or a call are stored separately for up to 90 days. AI intake sends your description to OpenAI when you request a draft.
+Manual calculations run in your browser. Valid edits and theme settings are saved locally. If you create a public report, the snapshot is stored without an expiry and workload names become numbered labels. Contact details are kept separately for up to 90 days. AI intake sends the description to OpenAI when you request a draft.
 
 ### How accurate is the estimate?
 
-The estimate uses your token counts, request volume, catalogue prices and the assumptions shown in the report. Prices and model behavior change. Check the linked sources and test recommendations on your own evaluation set before changing production traffic.
+It uses your request volume, token counts and the catalogue rates. Prices and model behavior can change. Check the linked sources and test your own examples before switching traffic.
 
 ### Do I need to know my token counts?
 
-You can describe the workload in everyday language and review the suggested fields, or enter the values manually. Missing values need your attention before calculation.
+You can enter them yourself or request an editable AI draft. Missing values need review before the estimate is useful.
 
 ### Will a cheaper model give the same answers?
 
-There is no guarantee. The quality tiers are a starting point based on public information and task type. Your own prompts and quality requirements determine whether a switch is safe.
+There is no guarantee. The tiers are a starting point. Test quality, latency and cost per successful task on your own workload.
 
-### Does the tool cost anything?
+### Does it cost anything?
 
-The calculator is free and requires no account. A conversation with Meterline is optional.
+The calculator is free and needs no account. A conversation with Meterline is optional.

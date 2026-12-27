@@ -24,16 +24,18 @@ Target submission is 27 December 2026 before 11:59 PM IST. Confirm the deadline 
 
 - [x] TypeScript, React, Next.js and custom Tailwind-enabled styling, with server-only environment configuration and gitignore.
 - [x] CI workflow runs lint, type check, tests and build on pushes to main and pull requests.
-- [x] 33 automated tests, including engine and AI validation, pass locally. See [TESTS.md](TESTS.md).
+- [x] 34 automated tests, including engine and AI validation, pass locally. See [TESTS.md](TESTS.md).
 - [x] Local lint, type check and production build pass.
 - [x] GitHub Actions succeeded for release commit `c79464e`. See [CI run](https://github.com/Mayank-0399/MeterLine-Lens/actions/runs/51966557517).
-- [ ] Deploy a public app and verify mobile Lighthouse performance at least 85, accessibility at least 90 and best practices at least 90.
+- [x] Deploy the public app and verify the page loads at [Meterline Lens](https://meterline-lens.vercel.app).
+- [ ] Verify mobile Lighthouse performance at least 85, accessibility at least 90 and best practices at least 90.
 - [x] Local Git history contains meaningful commits dated 21, 23, 24, 25 and 26 December.
 - [x] GitHub API confirms the repository is public and the release commit was pushed.
 - [x] README overview, setup, environment, deployment instructions, five decisions, three real screenshots and a captioned screenshot walkthrough.
-- [ ] Add the verified deployed URL and a live screen recording if required by the evaluator.
+- [x] Add the verified deployed URL to the README.
+- [ ] Add a live screen recording if required by the evaluator.
 - [x] Architecture diagram, data flow, stack rationale, limits and 10,000 reports/day scaling plan.
-- [ ] Six dated build-log entries exist. Confirm untracked actual hours before submission.
+- [x] Dated build-log entries exist through deployment. Confirm untracked actual hours before submission.
 - [ ] Five retrospective answers drafted. Candidate should review personal reflections and ratings, and add a real live intake failure if available.
 - [x] Test instructions and coverage, pricing sources and dates, task tiers and judgment notes, full prompt and schema.
 - [ ] Verify current availability, pricing and tier evidence again during final release review.
@@ -49,7 +51,8 @@ Target submission is 27 December 2026 before 11:59 PM IST. Confirm the deadline 
 ## Submission
 
 - [x] Three real local app screenshots and a captioned video walkthrough are in `docs/`.
-- [ ] Configure production credentials and verified email sender, deploy and verify the public URL.
+- [x] Deploy and verify the public URL.
+- [ ] Configure production credentials and verified email sender.
 - [ ] Verify live AI fallback, report creation, email, rate limits, privacy and social previews.
 - [ ] Confirm public repository, CI status, final source dates, git history and absence of secrets.
 - [ ] Submit one form response with both public repository and deployed URLs before the deadline.

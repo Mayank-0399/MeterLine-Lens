@@ -1,43 +1,54 @@
 # Architecture
 
-## System
+## The main flow
 
-```mermaid
+~~~mermaid
 flowchart TD
-  A[Manual form or English description] --> B[Browser workspace]
-  A --> C[Protected intake route]
-  C --> D[OpenAI structured draft]
-  D --> E[Schema validation and review]
+  A[Manual input] --> B[Browser workspace]
+  C[AI description] --> D[Intake route]
+  D --> E[OpenAI draft and schema check]
   E --> B
-  B --> F[Deterministic cost engine]
-  F --> G[Results and assumptions]
-  G --> H[Optional report route]
-  H --> I[Upstash Redis snapshot]
-  G --> J[Optional email request]
-  J --> I
-  J --> K[Private lead record]
-  J --> L[Resend transactional email]
-  I --> M[Public report and social image]
-```
+  B --> F[Cost engine]
+  F --> G[Comparison and recommendations]
+  G --> H[Report route]
+  H --> I[Redis snapshot]
+  I --> J[Public report]
+  G --> K[Email request]
+  K --> I
+  K --> L[Private contact record]
+  K --> M[Resend]
+~~~
 
-## Flow and stack
+## What runs where
 
-Next.js App Router provides the page and Node route handlers in one TypeScript application. React manages editable workloads and theme preferences. Tailwind’s PostCSS integration supplies the reset and utility support alongside custom responsive CSS. Three dark palettes use shared design variables. The font stack prefers the Apple system font and SF Pro where installed, then Segoe UI on Windows. No proprietary font files are bundled.
+Next.js serves the pages and API routes. React owns the workspace state. Tailwind is loaded through PostCSS, with custom CSS for the charts, themes and carousels. The font stack uses the system font, including SF Pro on supported Apple devices.
 
-Valid workload fields and the selected theme are saved in browser storage. Manual calculations run locally using a versioned price catalogue and a deterministic engine. The optional intake route sends a bounded description to OpenAI, checks the returned structured draft, and asks the user to review it. Failed intake leaves manual entry available.
+The manual calculator runs in the browser. Valid workload edits and the theme are saved in local storage. The cost engine reads a versioned catalogue and produces a breakdown for each workload.
 
-The workspace supports deleting any workload, including the last one. A confirmation appears before removal and the most recent deletion can be undone during the current session. An empty workspace is saved locally. Shared reports require at least one workload.
+AI intake is optional. The server sends the description to OpenAI, checks the response and sends back a draft. The user reviews it before adding it to the workspace. If it fails, the description stays available for manual entry.
 
-The engine suggests an eligible model and evaluates the current model unless the user opts into the suggested switch. It evaluates cache and batch options using the assumed cache hit rate, routes an explicit easy-request share and applies the optional 20% capacity discount last. Cache and batch are not stacked unless supported by the catalogue. Savings are reconciled against the original spend. Provider rules, cache eligibility, quality and capacity terms need verification before production changes.
+## Cost and model choices
 
-Saving a report recalculates on the server. A 192-bit random identifier addresses a snapshot in Redis. Workload names are replaced with numbered labels. The public snapshot contains model choices, volumes and estimates. Contact data is stored separately for up to 90 days. Reports have no expiry and require durable storage and backups. Anyone with a report link can view it.
+The engine starts with the current model's base cost. A suggested model is shown for review. It only becomes the scenario model when the user selects the switch. The engine then considers caching, batch pricing, routing and the optional capacity discount.
 
-## Protection and latency
+Cache misses can cost more than normal input. Batch discounts only apply to eligible traffic. Where stacking is not supported, the engine compares the options for that share. Routing applies to the selected share of easy requests when the smaller model costs less.
 
-The intake endpoint accepts 10–4,000 characters and bounds the request stream. It caps output at 2,000 tokens and times out the provider after 20 seconds. An atomic Redis script allows five requests per IP per hour and reserves $0.50 per call against a $5 UTC daily budget per API key. Reservations are never refunded, including on failure. Use a dedicated key and revise the reservation if pricing changes. Budget and rate checks fail closed when storage is unavailable.
+The result shows current and scenario costs, monthly and annual changes, and a per-workload breakdown. Model tiers are initial judgments. A team should test answer quality before switching real traffic.
 
-Report writes allow 20 requests per IP per hour and leads allow five. Email requests also have a 10-minute per-address throttle. Resend requests time out after eight seconds and use an idempotency key. A failed email leaves the saved report available for retry. The application accepts Vercel’s platform-provided forwarded IP in production and fails closed on other hosts until a trusted integration is added. Local development uses a shared rate key. Redis requests have bounded timeouts. Manual estimates require no network calls.
+## Reports and privacy
 
-## Scaling to 10,000 reports per day
+The report route validates inputs and calculates again on the server. Redis stores the snapshot under a random 192-bit ID. Public snapshots use numbered workload names. A person with the link can read the report.
 
-At roughly 0.12 reports per second on average, use stateless instances and measure peak traffic separately. Keep reports keyed by random ID and lead indexes separate. Monitor Redis size, latency, write limits and retention. At 10,000 reports per day, 30 days means 300,000 snapshots, so measure serialized size and budget storage and backups. Move email to a durable queue with retries and deduplication when delivery latency or volume warrants it. Add observability without logging prompts or contact details. Load-test bursts, verify provider spending limits and review privacy and deletion requirements before increasing traffic.
+Contact information is stored separately for up to 90 days. Reports have no expiry in the current implementation. Plan for backups, retention and deletion before a wider rollout. Email failure can still return the saved report link.
+
+## Limits and failure handling
+
+Intake accepts 10 to 4,000 characters, bounds the request stream and limits output to 2,000 tokens. The provider timeout is 20 seconds. Redis reserves $0.50 per call against a $5 UTC daily budget per API key. Failed calls still use the reservation.
+
+The intake limit is five requests per IP per hour. Report and lead writes have separate limits of 20 and five per IP per hour. Email requests also have a 10-minute per-address throttle. Production checks use Vercel's trusted forwarded IP. Missing protection or storage blocks writes safely.
+
+## Growing to 10,000 reports a day
+
+That is about 0.12 reports per second on average. Real traffic may arrive in bursts. Measure peak load, Redis latency and snapshot size before scaling.
+
+At that rate, 30 days adds 300,000 snapshots. Estimate storage from real payload sizes and test backup recovery. Keep contact indexes separate. If email volume grows, use a durable queue with retries and deduplication. Monitor errors without logging prompts or contact details. Review retention rules and provider spending limits before increasing traffic.

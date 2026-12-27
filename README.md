@@ -1,80 +1,79 @@
 # Meterline Lens
 
-Meterline Lens is a free, no-login calculator for comparing LLM API workloads and estimating practical cost savings. Teams can review model choices, pricing assumptions and savings levers, then optionally save a public report or request an email link.
+Meterline Lens helps you compare the cost of LLM API workloads. Enter your request volume and token counts, then try caching, batching, routing or a model change. The calculator shows the assumptions and the estimated savings for each workload.
 
-## Run locally
+**Live app** — [Open Meterline Lens](https://meterline-lens.vercel.app)
 
-Use Node.js 22.13 or newer and npm.
+**Source** — [GitHub repository](https://github.com/Mayank-0399/MeterLine-Lens)
 
-```powershell
+## Run it locally
+
+Install Node.js 22.13 or newer and npm. From the project folder, run
+
+~~~powershell
 npm ci
 npm run dev
-```
+~~~
 
-Open http://localhost:3000. The manual calculator works without credentials. Select Graphite, Obsidian or Midnight in the header to change the dark theme. Valid workload edits and the theme persist in the current browser.
+Open http://localhost:3000. The manual calculator works without any keys. You can add or delete workloads, switch dark themes and browse recommendations. Valid edits are saved in your browser.
 
-## Environment
+## Optional services
 
-Copy `.env.example` to `.env.local` for optional integrations. Never commit the local file.
+Copy .env.example to .env.local if you want to use the server features. Keep that file out of Git.
 
-| Variable | Purpose |
+| Variable | What it does |
 | --- | --- |
-| `OPENAI_API_KEY` | Dedicated server-side key for optional AI intake |
-| `UPSTASH_REDIS_REST_URL` | Upstash Redis REST endpoint for reports, leads and limits |
-| `UPSTASH_REDIS_REST_TOKEN` | Redis REST token |
-| `RESEND_API_KEY` | Transactional email API key |
-| `EMAIL_FROM` | Sender on a domain verified with Resend |
-| `APP_URL` | Canonical app origin, such as http://localhost:3000 |
+| OPENAI_API_KEY | Creates an editable AI intake draft |
+| UPSTASH_REDIS_REST_URL | Redis REST endpoint for storage and limits |
+| UPSTASH_REDIS_REST_TOKEN | Server-side Redis token |
+| RESEND_API_KEY | Sends report emails |
+| EMAIL_FROM | Verified sender address for Resend |
+| APP_URL | Canonical origin, such as http://localhost:3000 |
 
-AI intake requires OpenAI and Redis. Saved reports require Redis. Report email requires Redis and Resend. If AI is unavailable, manual entry remains available. Production writes require a trusted platform IP header, currently supported on Vercel.
+AI intake needs OpenAI and Redis. Public reports and lead requests need Redis. Report email also needs Resend and a verified sender. The app keeps manual entry available when a service is down. Production write limits currently rely on Vercel's trusted IP header.
 
-## Agent skills
+## Check the project
 
-The project includes the portable Taste Skill and Emil Kowalski’s skills under `.agents/skills/`. They are development aids and are not runtime dependencies. Restart your Codex session if newly installed skills do not appear.
-
-The upstream repositories are [Taste Skill](https://github.com/Leonxlnx/taste-skill) and [Emil Kowalski’s skills](https://github.com/emilkowalski/skills). The portable Taste Skill omits the upstream repository’s large optional asset library. The skills were installed from the official sources through local copies after the Git clone stalled.
-
-## Verification
-
-```powershell
+~~~powershell
 npm run lint
 npm run typecheck
 npm test
 npm run build
-```
+~~~
+
+Tests use local fixtures and mocks. Live provider, storage and email checks need configured services.
 
 ## Deployment
 
-Import the repository into Vercel as a Next.js project. Set the environment variables above in the production environment and set `APP_URL` to the final HTTPS origin. Verify the sender domain in Resend and enable durable Redis storage and backups. Deploy, then verify intake, report creation, public previews, email delivery and rate limits. Run a mobile Lighthouse audit against the public URL.
+The Next.js app is deployed on Vercel. The production project is meterline-lens. Set APP_URL to the public HTTPS origin and add the optional service credentials in Vercel's production environment. Redeploy after changing environment variables.
 
-Repository https://github.com/Mayank-0399/MeterLine-Lens
+The deployment of main at 3b58ba0 reached Ready on 27 December 2026. The home page loaded in a browser. Live AI intake, saved reports and email still need their credentials and an end-to-end check.
 
-Deployment URL is pending configuration and verification.
+## Design choices
 
-## Design decisions
+1. The cost engine uses the same inputs for the same result. AI only drafts the inputs.
+2. Model switches and capacity discounts are opt-in so the comparison stays clear.
+3. Public reports replace workload names with numbered labels. Contact records are separate.
+4. Prices live in one catalogue with source notes and known limits.
+5. Dark themes share design variables. Motion respects reduced-motion settings.
 
-1. **Deterministic arithmetic** keeps estimates reproducible and testable.
-2. **AI for intake only** lets users review inferred inputs before calculation.
-3. **Versioned price sources** make each estimate easier to audit.
-4. **Separate contact records** keep private information out of public reports.
-5. **Shared dark design variables** keep responsive controls, charts and motion consistent across themes. Reduced-motion preferences are respected.
+## Screenshots
 
-## Demo and screenshots
+These are captures from the local app before the latest UI update.
 
-The screenshots below come from the running local app. The captioned walkthrough is a 12-second video rendered from these real screenshots. The email and public report integrations require the configured services described above.
+[Watch the captioned walkthrough](docs/meterline-walkthrough.avi)
 
-[Watch or download the walkthrough](docs/meterline-walkthrough.avi)
+![Graphite workspace](docs/screenshots/01-workspace.png)
 
-![Graphite workload workspace](docs/screenshots/01-workspace.png)
+![Obsidian theme](docs/screenshots/02-obsidian.png)
 
-![Obsidian dark theme](docs/screenshots/02-obsidian.png)
+![Savings breakdown](docs/screenshots/03-savings-breakdown.png)
 
-![Savings breakdown and assumptions](docs/screenshots/03-savings-breakdown.png)
+## Project notes
 
-## Project documents
+- [Architecture](ARCHITECTURE.md), [developer log](DEVLOG.md), [build log](BUILD_LOG.md) and [retrospective](RETRO.md)
+- [Pricing sources](PRICING_SOURCES.md), [model tiers](MODEL_TIERS.md) and [intake prompts](PROMPTS.md)
+- [Tests](TESTS.md), [checklist](CHECKLIST.md) and [day-by-day plan](DAY_BY_DAY.md)
+- [GTM](GTM.md), [unit economics](UNIT_ECONOMICS.md), [customer conversations](CUSTOMER_CONVERSATIONS.md), [landing copy](LANDING_COPY.md) and [metrics](METRICS.md)
 
-- [Assignment checklist](CHECKLIST.md) and [day-by-day plan](DAY_BY_DAY.md)
-- [Architecture](ARCHITECTURE.md), [pricing sources](PRICING_SOURCES.md) and [model tiers](MODEL_TIERS.md)
-- [Intake prompts](PROMPTS.md) and [tests](TESTS.md)
-- [Go-to-market](GTM.md), [unit economics](UNIT_ECONOMICS.md), [metrics](METRICS.md) and [landing copy](LANDING_COPY.md)
-- [Customer conversations](CUSTOMER_CONVERSATIONS.md), [build log](BUILD_LOG.md) and [retrospective](RETRO.md)
+The skills in .agents/skills are optional development aids. They are not needed to run the app.
