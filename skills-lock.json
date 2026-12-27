@@ -1,0 +1,148 @@
+{
+  "skills": {
+    "animate": {
+      "computedHash": "a85330e496d3732d9a910765b89a5c758729e7c76d23839320248705e32c0f59",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "animate-expo": {
+      "computedHash": "99c089b3ddf69f529f9fd2b7c37b32c1317e0a73563251c9dcecbf052675b598",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "animation-performance": {
+      "computedHash": "85f1fd0e121967c788d0bfceff45ff7b6d2acb9ac9695c597459d283b9dde9cb",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "animation-vocabulary": {
+      "computedHash": "2850133ad49dcb213ff2f8c0944ed29b566b03bdfebedcd2564886aafb48ae95",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "apple-design": {
+      "computedHash": "f1684715a9c5ed10d9547d6c4e0f7c6d45de77e445ba7309c5c49a013547fdf0",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "ask-emil": {
+      "computedHash": "c68423581967ac65da2f05cf1a091e58e946a680c6acfbf8c6d74f75768e198b",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "ask-sonner": {
+      "computedHash": "b8c6e1efcd77d3ecca3de3c87c96a0f3214bdd418e814b7d10e05a0d1f480ca7",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "break-ui": {
+      "computedHash": "35c2caffb2f8dfd96f41f88ab079217d44c08dd4b651c78ae95f3caf72f6a261",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "choreograph": {
+      "computedHash": "3d0a0046bbb4b2415511f51ad254e86265a3544d9dc920a8a6ddd5f9d79097a4",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "design-taste-frontend": {
+      "computedHash": "7327009158e88679b3254ec8cefbeda6c78563523f71038b0979c71d9d99464b",
+      "source": "Leonxlnx/taste-skill",
+      "sourceType": "github"
+    },
+    "emil-design-eng": {
+      "computedHash": "dedfdbd41672ee393e1c7953b8ab6e1f2ac9cf41df92a1dfb6af78128117cfc8",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "find-animation-opportunities": {
+      "computedHash": "e85bd5dc5d4cf9dcca8fefb4fb2483231545805be95dc2b8f69e84ce01192a07",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "fix-layout-shift": {
+      "computedHash": "adac72b35f9fc97af574664dbc173c1ef1165bc861b13cae6c9ca5d748b8dcb1",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "gestures": {
+      "computedHash": "9920cf19135ed50e9227d7a87fdad62711eeb9e93b957fdd30269db7392f9009",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "improve-animations": {
+      "computedHash": "c068527e87b004df8ae4cc70641bd0aeede28ac1443bd36c2f30fbf26891f6da",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "interrupt-ui": {
+      "computedHash": "223e41f414f7a5107f6a799e946fe77b24502d446e76dcb94cf352fa8b96320a",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "learn-taste": {
+      "computedHash": "8ac5fd4b2004651c35d8990f4f381acab479703d73cfc0a2e0c626bab521d630",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "mobile-native": {
+      "computedHash": "8b8261e5c6418b4a01342222b39125ddf761a9308a5875974817442c2525b0bc",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "pick-ui-library": {
+      "computedHash": "7d44b92d4d05b841a02d8f7e97b5a683ad4d631c19eeb3f7a10a7ea0c48f8022",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "prototype": {
+      "computedHash": "fa04449d8ce70eb4d77881078729ac8f66250e8dc5b6925daba01594566eb915",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "remove-animations": {
+      "computedHash": "1b607d9dcde78c2fce898c13ee689e4e906ac03c99e92d00c0c7aa3c8c2f004d",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "review-animations": {
+      "computedHash": "436f04138391e4483da570c16989b80da9e4e85fb18fead484fdc354db16b381",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "ui-research": {
+      "computedHash": "6ed61b1ea9c436d56dbe494f746759e18386dc9daa61f946fe495ffcde89fe1f",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    },
+    "write-swift": {
+      "computedHash": "85451cdd8c328e0b261f125aac0d315c9e49a015d80fcb797aebb3541ba468a5",
+      "installMode": "copy",
+      "source": "emilkowalski/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}

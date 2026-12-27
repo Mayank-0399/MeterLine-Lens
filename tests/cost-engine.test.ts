@@ -22,6 +22,7 @@ const workload: WorkloadLine = {
   id: "line-1", name: "Support chat", taskType: "chat", currentModelId: "frontier",
   requestsPerMonth: 100, inputTokensPerRequest: 1000, outputTokensPerRequest: 500,
   qualityRequirement: "good-enough", repeatedPrefixPercent: 0, batchEligiblePercent: 0, easyRequestPercent: 0,
+  cacheHitRatePercent: 99, includeModelSwitch: true, includeCommittedCapacity: true,
 };
 
 describe("estimateWorkload", () => {
@@ -45,6 +46,13 @@ describe("estimateWorkload", () => {
     const result = estimateWorkload({ ...workload, repeatedPrefixPercent: 50 }, catalogue, 0);
     assert.ok(result.savings.promptCaching > 0);
     assert.ok(Math.abs(result.savings.promptCaching - 0.17275) < 1e-10);
+  });
+
+  it("uses the supplied cache hit rate instead of assuming a month of uninterrupted reuse", () => {
+    const low = estimateWorkload({ ...workload, repeatedPrefixPercent: 50, cacheHitRatePercent: 0 }, catalogue, 0);
+    const high = estimateWorkload({ ...workload, repeatedPrefixPercent: 50, cacheHitRatePercent: 90 }, catalogue, 0);
+    assert.ok(low.savings.promptCaching < 0);
+    assert.ok(high.savings.promptCaching > low.savings.promptCaching);
   });
 
   it("shows a cache cost increase when cache pricing is unfavorable", () => {
@@ -112,6 +120,15 @@ describe("estimateWorkload", () => {
     const result = estimateWorkload(line, catalogue);
     const leverTotal = Object.values(result.savings).reduce((sum, value) => sum + value, 0);
     assert.ok(Math.abs(result.monthlySavings - leverTotal) < 1e-10);
+  });
+
+  it("keeps the current model and excludes commitment until explicitly selected", () => {
+    const result = estimateWorkload({ ...workload, includeModelSwitch: false, includeCommittedCapacity: false }, catalogue);
+    assert.equal(result.scenarioModel.id, "frontier");
+    assert.equal(result.recommendedModel.id, "mid");
+    assert.equal(result.savings.modelDowngrade, 0);
+    assert.equal(result.savings.committedCapacity, 0);
+    assert.equal(result.optimizedMonthlyCost, result.currentMonthlyCost);
   });
 
   it("rejects percentages outside the accepted range", () => {

@@ -1,9 +1,14 @@
 import assert from "node:assert/strict";
 import { describe, it, mock } from "node:test";
-import { newWorkload, workspaceSchema } from "../src/lib/workload-schema";
+import { newWorkload, storedWorkspaceSchema, workspaceSchema } from "../src/lib/workload-schema";
 import { POST } from "../src/app/api/intake/route";
 
 describe("workspace and intake validation", () => {
+  it("persists an empty workspace while requiring workloads for reports", () => {
+    assert.equal(storedWorkspaceSchema.safeParse([]).success, true);
+    assert.equal(workspaceSchema.safeParse([]).success, false);
+    assert.equal(storedWorkspaceSchema.safeParse([newWorkload("a"), newWorkload("a")]).success, false);
+  });
   it("accepts multiple distinct workloads", () => {
     assert.equal(workspaceSchema.safeParse([newWorkload("a"), newWorkload("b")]).success, true);
   });

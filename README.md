@@ -28,6 +28,12 @@ Copy `.env.example` to `.env.local` for optional integrations. Never commit the 
 
 AI intake requires OpenAI and Redis. Saved reports require Redis. Report email requires Redis and Resend. If AI is unavailable, manual entry remains available. Production writes require a trusted platform IP header, currently supported on Vercel.
 
+## Agent skills
+
+The project includes the portable Taste Skill and Emil Kowalski’s skills under `.agents/skills/`. They are development aids and are not runtime dependencies. Restart your Codex session if newly installed skills do not appear.
+
+The upstream repositories are [Taste Skill](https://github.com/Leonxlnx/taste-skill) and [Emil Kowalski’s skills](https://github.com/emilkowalski/skills). The portable Taste Skill omits the upstream repository’s large optional asset library. The skills were installed from the official sources through local copies after the Git clone stalled.
+
 ## Verification
 
 ```powershell

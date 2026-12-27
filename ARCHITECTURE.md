@@ -26,7 +26,9 @@ Next.js App Router provides the page and Node route handlers in one TypeScript a
 
 Valid workload fields and the selected theme are saved in browser storage. Manual calculations run locally using a versioned price catalogue and a deterministic engine. The optional intake route sends a bounded description to OpenAI, checks the returned structured draft, and asks the user to review it. Failed intake leaves manual entry available.
 
-The engine selects an eligible model, evaluates cache and batch options, routes an explicit easy-request share and applies the assumed 20% capacity discount last. Cache and batch are not stacked unless supported by the catalogue. Savings are reconciled against the original spend. Provider rules, cache eligibility, quality and capacity terms need verification before production changes.
+The workspace supports deleting any workload, including the last one. A confirmation appears before removal and the most recent deletion can be undone during the current session. An empty workspace is saved locally. Shared reports require at least one workload.
+
+The engine suggests an eligible model and evaluates the current model unless the user opts into the suggested switch. It evaluates cache and batch options using the assumed cache hit rate, routes an explicit easy-request share and applies the optional 20% capacity discount last. Cache and batch are not stacked unless supported by the catalogue. Savings are reconciled against the original spend. Provider rules, cache eligibility, quality and capacity terms need verification before production changes.
 
 Saving a report recalculates on the server. A 192-bit random identifier addresses a snapshot in Redis. Workload names are replaced with numbered labels. The public snapshot contains model choices, volumes and estimates. Contact data is stored separately for up to 90 days. Reports have no expiry and require durable storage and backups. Anyone with a report link can view it.
 

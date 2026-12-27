@@ -21,12 +21,19 @@ export function ShareReport({ lines }: { lines: WorkloadLine[] }) {
     try { await navigator.clipboard.writeText(new URL(path, window.location.origin).href); setStatus("Report link copied."); }
     catch { setStatus("Open the report link and copy its address from your browser."); }
   };
-  return <div className="guidance-card share-card"><h3>Share this analysis</h3>
-    <p>Create a public link with model choices, volumes and estimates. Workload names are replaced with numbered labels.</p>
-    <div className="share-buttons"><button className="button-primary" disabled={busy} onClick={save}>{busy ? "Saving…" : "Create public report"}</button>
-      {path && <><a className="text-link" href={path}>Open report</a><button className="button-quiet" onClick={copy}>Copy link</button></>}</div>
-    {status && <p role="status" className="notice">{status}</p>}
-    <EmailReport lines={lines}/>
+  return <div className="guidance-card share-card">
+    <div className="guidance-split">
+      <div className="guidance-copy">
+        <h3>Share this analysis</h3>
+        <p>Create a public link with model choices, volumes and estimates. Workload names are replaced with numbered labels.</p>
+      </div>
+      <div className="guidance-action">
+        <div className="share-buttons"><button className="button-primary" disabled={busy} onClick={save}>{busy ? "Saving…" : "Create public report"}</button>
+          {path && <><a className="text-link" href={path}>Open report</a><button className="button-quiet" onClick={copy}>Copy link</button></>}</div>
+        {status && <p role="status" className="notice">{status}</p>}
+        <EmailReport lines={lines}/>
+      </div>
+    </div>
   </div>;
 }
 
@@ -58,10 +65,10 @@ function EmailReport({ lines }: { lines: WorkloadLine[] }) {
   return <details className="email-details"><summary>Email me this report</summary>
     <p>Enter your email to receive the report link. Optional details help Meterline understand your needs.</p>
     <form className="interest-form" onSubmit={submit}>
-      <label className="field">EMAIL<input type="email" required maxLength={254} value={email} onChange={(event) => { setEmail(event.target.value); resetRequest(); }}/></label>
-      <label className="field">COMPANY (OPTIONAL)<input maxLength={100} value={company} onChange={(event) => { setCompany(event.target.value); resetRequest(); }}/></label>
-      <label className="field">ROLE (OPTIONAL)<input maxLength={100} value={role} onChange={(event) => { setRole(event.target.value); resetRequest(); }}/></label>
-      <label className="field">MONTHLY LLM SPEND (OPTIONAL)<select value={spend} onChange={(event) => { setSpend(event.target.value); resetRequest(); }}>
+      <label className="field">Email<input type="email" required maxLength={254} value={email} onChange={(event) => { setEmail(event.target.value); resetRequest(); }}/></label>
+      <label className="field">Company (optional)<input maxLength={100} value={company} onChange={(event) => { setCompany(event.target.value); resetRequest(); }}/></label>
+      <label className="field">Role (optional)<input maxLength={100} value={role} onChange={(event) => { setRole(event.target.value); resetRequest(); }}/></label>
+      <label className="field">Monthly LLM spend (optional)<select value={spend} onChange={(event) => { setSpend(event.target.value); resetRequest(); }}>
         <option value="">Choose a range</option><option value="under-1000">Under $1,000</option><option value="1000-10000">$1,000 to $10,000</option>
         <option value="10000-50000">$10,000 to $50,000</option><option value="over-50000">Over $50,000</option></select></label>
       <label className="consent-label"><input type="checkbox" required checked={consent} onChange={(event) => setConsent(event.target.checked)}/>
@@ -88,14 +95,21 @@ export function InterestForm({ interest }: { interest: "call" | "price-drop" }) 
     } catch (error) { setStatus(error instanceof Error ? error.message : "Request failed."); }
     finally { setBusy(false); }
   };
-  return <div className="guidance-card"><h3>{interest === "call" ? "Discuss savings with Meterline" : "Limited savings at these inputs"}</h3>
-    <p>{interest === "call" ? "Meterline can help review model fit and capacity options. Request a conversation about these estimates."
-      : "Your current workload has little estimated room for savings. Register interest in future price updates."}</p>
-    <form onSubmit={submit} className="interest-form">
-      <label className="field">EMAIL<input type="email" required maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com"/></label>
-      <label className="consent-label"><input type="checkbox" required checked={consent} onChange={(event) => setConsent(event.target.checked)}/> I agree to share my email with Meterline for this request. It is stored for up to 90 days.</label>
-      <button className="button-primary" disabled={busy} type="submit">{busy ? "Saving…" : interest === "call" ? "Request a call" : "Sign up for price updates"}</button>
-      {status && <p role="status" className="notice">{status}</p>}
-    </form>
+  return <div className="guidance-card">
+    <div className="guidance-split">
+      <div className="guidance-copy">
+        <h3>{interest === "call" ? "Discuss savings with Meterline" : "Limited savings at these inputs"}</h3>
+        <p>{interest === "call" ? "Meterline can help review model fit and capacity options. Request a conversation about these estimates."
+          : "Your current workload has little estimated room for savings. Register interest in future price updates."}</p>
+      </div>
+      <div className="guidance-action">
+        <form onSubmit={submit} className="interest-form">
+          <label className="field">Email<input type="email" required maxLength={254} value={email} onChange={(event) => setEmail(event.target.value)} placeholder="you@example.com"/></label>
+          <label className="consent-label"><input type="checkbox" required checked={consent} onChange={(event) => setConsent(event.target.checked)}/> I agree to share my email with Meterline for this request. It is stored for up to 90 days.</label>
+          <button className="button-primary" disabled={busy} type="submit">{busy ? "Saving…" : interest === "call" ? "Request a call" : "Sign up for price updates"}</button>
+          {status && <p role="status" className="notice">{status}</p>}
+        </form>
+      </div>
+    </div>
   </div>;
 }

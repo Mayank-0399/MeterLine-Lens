@@ -4,7 +4,7 @@ Run `npm test` after `npm ci`. The suite uses Node’s test runner and tsx. It d
 
 ## `tests/cost-engine.test.ts`
 
-Fifteen cases cover monthly token arithmetic, selection by quality, frontier-only selection, cache write and read pricing, unfavorable cache costs, batch eligibility, non-stacking, absent batch discounts, choosing the cheaper cache option, catalogue coverage, routing share, commitment discounts, reconciliation, percentage validation and duplicate model IDs.
+Seventeen cases cover monthly token arithmetic, selection by quality, frontier-only selection, cache write and read pricing, unfavorable cache costs, batch eligibility, non-stacking, absent batch discounts, choosing the cheaper cache option, catalogue coverage, routing share, commitment discounts, reconciliation, percentage validation duplicate model IDs, explicit scenario opt-in and cache hit-rate sensitivity.
 
 ## `tests/intake-schema.test.ts`
 
@@ -16,7 +16,7 @@ Four cases cover whole dollars, cents, zero and non-finite values.
 
 ## `tests/workload-schema.test.ts`
 
-Six cases cover multiple workloads, duplicate or invalid fields, invalid intake bodies, oversized bodies, a mocked valid provider response and stopping before a provider call when the daily budget is exhausted.
+Seven cases cover empty browser workspaces, multiple workloads, duplicate or invalid fields, invalid intake bodies, oversized bodies, a mocked valid provider response and stopping before a provider call when the daily budget is exhausted.
 
 ## `tests/report-email.test.ts`
 

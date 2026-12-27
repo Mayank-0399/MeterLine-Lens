@@ -34,6 +34,9 @@ export interface WorkloadLine {
   repeatedPrefixPercent: number;
   batchEligiblePercent: number;
   easyRequestPercent: number;
+  cacheHitRatePercent?: number;
+  includeModelSwitch?: boolean;
+  includeCommittedCapacity?: boolean;
 }
 
 export interface SavingsBreakdown {
@@ -49,6 +52,9 @@ export interface WorkloadEstimate {
   name: string;
   currentModel: ModelPrice;
   recommendedModel: ModelPrice;
+  scenarioModel: ModelPrice;
+  routingModel?: ModelPrice;
+  routedPercent: number;
   currentMonthlyCost: number;
   optimizedMonthlyCost: number;
   monthlySavings: number;
@@ -94,9 +100,9 @@ function cachedMonthlyCost(line: WorkloadLine, model: ModelPrice): number {
   const prefixTokens = inputTokens * prefixShare;
   const uncachedTokens = inputTokens - prefixTokens;
   const writePrice = model.cacheWritePerMillion ?? model.inputPerMillion;
-  const prefixCost = prefixTokens * (
-    writePrice + (line.requestsPerMonth - 1) * model.cacheReadPerMillion
-  ) / line.requestsPerMonth;
+  // Cache hits depend on reuse within the provider TTL. Treat misses as writes.
+  const hitRate = (line.cacheHitRatePercent ?? 0) / 100;
+  const prefixCost = prefixTokens * (hitRate * model.cacheReadPerMillion + (1 - hitRate) * writePrice);
   const uncachedInputCost = uncachedTokens * model.inputPerMillion;
   const outputCost = line.requestsPerMonth * line.outputTokensPerRequest * model.outputPerMillion;
   return (prefixCost + uncachedInputCost + outputCost) / MILLION;
@@ -121,6 +127,7 @@ function validateLine(line: WorkloadLine): void {
   assertPercent("Repeated prefix percentage", line.repeatedPrefixPercent);
   assertPercent("Batch-eligible percentage", line.batchEligiblePercent);
   assertPercent("Easy-request percentage", line.easyRequestPercent);
+  assertPercent("Cache hit rate", line.cacheHitRatePercent ?? 0);
 }
 
 function validateCatalogue(catalogue: ModelPrice[]): void {
@@ -159,14 +166,15 @@ export function estimateWorkload(
 
   const recommendedModel = eligible[0].model;
   const currentMonthlyCost = baseMonthlyCost(line, currentModel);
-  const modelCost = baseMonthlyCost(line, recommendedModel);
+  const scenarioModel = line.includeModelSwitch ? recommendedModel : currentModel;
+  const modelCost = baseMonthlyCost(line, scenarioModel);
   const modelDowngrade = currentMonthlyCost - modelCost;
 
   const preCache = modelCost;
-  const postCache = cachedMonthlyCost(line, recommendedModel);
+  const postCache = cachedMonthlyCost(line, scenarioModel);
   const promptCaching = preCache - postCache;
 
-  const postBatch = costAfterCacheAndBatch(line, recommendedModel);
+  const postBatch = costAfterCacheAndBatch(line, scenarioModel);
   const batchPricing = Math.max(0, postCache - postBatch);
 
   const routeCandidate = catalogue
@@ -179,7 +187,7 @@ export function estimateWorkload(
     : 0;
   const postRouting = Math.max(0, postBatch - routing);
   const beforeCommitment = postRouting;
-  const optimizedMonthlyCost = beforeCommitment * (1 - commitmentDiscount);
+  const optimizedMonthlyCost = beforeCommitment * (1 - (line.includeCommittedCapacity ? commitmentDiscount : 0));
   const committedCapacity = beforeCommitment - optimizedMonthlyCost;
   const totalSavings = currentMonthlyCost - optimizedMonthlyCost;
 
@@ -188,6 +196,9 @@ export function estimateWorkload(
     name: line.name,
     currentModel,
     recommendedModel,
+    scenarioModel,
+    routingModel: routing > 0 ? routeCandidate?.model : undefined,
+    routedPercent: routing > 0 ? line.easyRequestPercent : 0,
     currentMonthlyCost,
     optimizedMonthlyCost,
     monthlySavings: totalSavings,

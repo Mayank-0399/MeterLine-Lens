@@ -5,6 +5,7 @@ import { appOrigin, getReport } from "@/lib/report-store";
 import { formatUsd } from "@/lib/format-currency";
 import { ResultsDetails } from "../../results-details";
 import { ThemeSwitcher } from "../../theme-switcher";
+import { BrandMark } from "../../brand-mark";
 
 type Props = { params: Promise<{ id: string }> };
 export const dynamic = "force-dynamic";
@@ -29,7 +30,7 @@ export default async function ReportPage({ params }: Props) {
   catch { return <main className="app-shell"><div className="guidance-card"><h1>Report storage unavailable</h1><p>Please try again later.</p><Link href="/">Back to workspace</Link></div></main>; }
   if (!report) notFound();
   return <main className="app-shell">
-    <header className="topbar"><Link className="brand" href="/"><span className="brand-mark">M</span><span>meterline<span className="brand-light"> / lens</span></span></Link>
+    <header className="topbar"><Link className="brand" href="/"><BrandMark/><span>meterline<span className="brand-light"> / lens</span></span></Link>
       <div className="header-tools"><Link className="text-link" href="/">Open workspace</Link><ThemeSwitcher/></div></header>
     <section className="report-hero"><p className="eyebrow">SHARED COST REPORT</p><h1>Workload analysis</h1>
       <p>Created {report.createdAt.slice(0, 10)} · Pricing checked {report.pricingChecked}</p>
@@ -38,7 +39,7 @@ export default async function ReportPage({ params }: Props) {
         <div><span>Potential monthly savings</span><strong>{formatUsd(report.result.monthlySavings)}</strong></div></div>
     </section>
     <div className="detail-card"><h3>Workload inputs</h3><ul className="assumption-list">{report.lines.map((line, index) =>
-      <li key={line.id}>Workload {index + 1} · {line.taskType} · {line.requestsPerMonth.toLocaleString("en-US")} requests/month · {line.inputTokensPerRequest.toLocaleString("en-US")} input and {line.outputTokensPerRequest.toLocaleString("en-US")} output tokens/request · {line.qualityRequirement} · {line.repeatedPrefixPercent}% repeated prefix · {line.batchEligiblePercent}% batch eligible · {line.easyRequestPercent}% easy requests</li>)}</ul></div>
+      <li key={line.id}>Workload {index + 1} · {line.taskType} · {line.requestsPerMonth.toLocaleString("en-US")} requests/month · {line.inputTokensPerRequest.toLocaleString("en-US")} input and {line.outputTokensPerRequest.toLocaleString("en-US")} output tokens/request · {line.qualityRequirement} · {line.repeatedPrefixPercent}% repeated prefix · {line.batchEligiblePercent}% batch eligible · {line.easyRequestPercent}% easy requests · {line.cacheHitRatePercent === undefined ? "legacy cache assumption" : `${line.cacheHitRatePercent}% assumed cache hits`} · {line.includeModelSwitch === undefined ? "legacy scenario" : `model switch ${line.includeModelSwitch ? "included" : "excluded"} · capacity discount ${line.includeCommittedCapacity ? "included" : "excluded"}`}</li>)}</ul></div>
     <ResultsDetails result={report.result} pricingChecked={report.pricingChecked}/>
     <footer><span>Meterline Lens</span><span>Estimates depend on usage and provider terms.</span></footer>
   </main>;
